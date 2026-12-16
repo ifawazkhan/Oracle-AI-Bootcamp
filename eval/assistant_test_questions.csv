@@ -1,0 +1,16 @@
+id,question,route,expected
+D1,What is the total amount sold across all years?,data,98205831
+D2,Which year had the highest total sales?,data,2022
+D3,Which channel had the highest total sales?,data,Direct Sales
+D4,Which product category had the highest total sales?,data,Baseball
+D5,Which country had the highest total sales?,data,United States of America
+D6,Which product had the highest total sales?,data,Lithium Electric Golf Caddy
+D7,How many distinct customers bought something?,data,7059
+D8,What percentage of sales rows had no promotion?,data,96.6
+R1,Which SH tables are partitioned?,docs,costs|sales
+R4,What database version and tool does the SH install need?,docs,19c|SQLcl
+K1,What were Oracle's total revenues in fiscal 2026?,docs,67
+K2,"How many full-time employees did Oracle have as of May 31, 2026?",docs,"141,000"
+K3,"What were Oracle's remaining performance obligations as of May 31, 2026?",docs,638
+K5,Where are Oracle's principal executive offices?,docs,Austin
+X1,Who is the CEO of the fictional SH sample company?,docs,NOT_FOUND

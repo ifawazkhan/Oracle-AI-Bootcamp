@@ -1,0 +1,13 @@
+COMMENTS,sentiment,theme
+I love shopping with my Affinity Card! Thank you. I used it to purchase a new item. It is amazing. Thank you again!,positive,affinity card
+Forget it. I'm not giving you all my personal information.  I wish you'd give up and respect a customer's privacy.,negative,privacy
+"Thanks but even with your discounts, your products are too expensive. Sorry.",negative,price
+"I used to shop at your store, but have stopped now. I tried to return some electronic items and your store manager was a pain to deal with.",negative,service
+I love the new on-line documentation.,positive,other
+"Dear store manager, please do not send me any more Affinity cards. I do not shop at your store very often and I feel that your new card imposes an invasion on my privacy.",negative,privacy
+I am unhappy with the service at your store. Do not consider me a loyal customer just because I use your Affinity Card,negative,service
+"Even with the new 10% card, your prices are still too expensive. I am tired of your gimmicks.",negative,price
+Can I use my Affinity card to buy bulk purchases and ship them to my mother in Arizona?,neutral,affinity card
+Could you send an Affinity Card to my mother in France?  Let me know and I'll send you here address.,neutral,affinity card
+This Affinity Card is great.I am delighted that you sent me one as I've only shopped at your store once. I was so pleased to be included in your program that I immediately purchased another item.,positive,affinity card
+My brother uses the affinity card a lot. I think the competitor has better prices without it.,negative,price

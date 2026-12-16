@@ -1,0 +1,12 @@
+id,track,question,source,evidence,expected
+R1,both,Which SH tables are partitioned?,SH-README,Partitioned Table,costs|sales
+R2,both,Which view does the SH schema include?,SH-README,`profits`,profits
+R3,both,Name the SH materialized views.,SH-README,cal_month_sales_mv,cal_month_sales_mv|fweek_pscat_sales_mv
+R4,both,What database version and tool does the SH install need?,SH-README,SQLcl,19c|SQLcl
+R5,both,What does the SH schema model?,SH-README,models a company's sales transactions,sales transactions
+K1,experienced,What were Oracle's total revenues in fiscal 2026?,10-K-FY2026,"67,357",67
+K2,experienced,"How many full-time employees did Oracle have as of May 31, 2026?",10-K-FY2026,"141,000","141,000"
+K3,experienced,"What were Oracle's remaining performance obligations as of May 31, 2026?",10-K-FY2026,638 billion,638
+K4,experienced,What percentage of Oracle's total revenues came from cloud in fiscal 2026?,10-K-FY2026,51%,51
+K5,experienced,Where are Oracle's principal executive offices?,10-K-FY2026,Austin,Austin
+X1,both,Who is the CEO of the fictional SH sample company?,none,,NOT_FOUND

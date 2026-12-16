@@ -1,0 +1,9 @@
+# Keep Oracle's data and documents byte-for-byte: the trailing spaces in sales.csv are a deliberate lesson (DQ-01)
+data/** -text
+docs/** -text
+*.csv -text
+
+*.png binary
+*.ipynb text eol=lf
+*.py text eol=lf
+*.md text eol=lf

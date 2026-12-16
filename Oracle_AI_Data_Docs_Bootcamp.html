@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Data Analysis + Document Q&amp;A Bootcamp · Oracle Sample Data | Vision Shiksha Academy</title>
+<meta name="description" content="4-day bootcamp plan: analyse Oracle's Sales History sample data and build a document question-answering assistant on Oracle documents. Fresher and experienced tracks, Python on your laptop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b19;--panel:rgba(255,255,255,.04);--panel2:rgba(255,255,255,.08);--line:rgba(148,163,184,.18);--ink:#e5e9f5;--muted:#9aa6c2;--red:#f87171;--org:#fb923c;--c1:#22d3ee;--c2:#a78bfa;--c3:#f472b6;--ok:#34d399;--warn:#fbbf24;--fr:#4ade80;--ex:#a78bfa;--grad:linear-gradient(120deg,#f87171,#fb923c 35%,#a78bfa 75%,#22d3ee);--mono:"JetBrains Mono","Cascadia Code",Consolas,monospace;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(900px 600px at 90% -10%,rgba(248,113,113,.10),transparent 60%),radial-gradient(800px 500px at -10% 40%,rgba(167,139,250,.10),transparent 60%),radial-gradient(700px 500px at 60% 110%,rgba(34,211,238,.07),transparent 60%);pointer-events:none;z-index:-1}
+a{color:var(--c1)}
+code,pre{font-family:var(--mono);font-variant-ligatures:none}
+p code,li code,td code{background:rgba(167,139,250,.14);color:#ddd6fe;padding:1px 6px;border-radius:6px;font-size:.86em;overflow-wrap:anywhere}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+/* top bar + track switch */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px 22px;background:rgba(7,11,25,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;color:var(--ink);text-decoration:none;line-height:1.15;font-size:.98rem}
+.brand small{display:block;font-size:.66rem;color:var(--muted);font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+.topnav{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+.topnav a{color:var(--muted);text-decoration:none;font-size:.82rem;padding:5px 10px;border-radius:999px}
+.topnav a:hover{color:#fff;background:var(--panel2)}
+.switch{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:#050814;flex:none}
+.switch button{border:0;background:none;color:var(--muted);font:600 .8rem Inter,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer}
+.switch button.on{background:var(--panel2);color:#fff}
+.switch button[data-set=f].on{background:rgba(74,222,128,.18);color:var(--fr)}
+.switch button[data-set=e].on{background:rgba(167,139,250,.2);color:var(--ex)}
+@media(max-width:1100px){.topnav{display:none}.switch{margin-left:auto}}
+@media(max-width:640px){.topbar{flex-wrap:wrap;padding:8px 12px;gap:6px}.brand{white-space:nowrap}.brand small{display:none}.switch{margin-left:0;width:100%}.switch button{flex:1;padding:6px 4px;font-size:.76rem}}
+
+/* track filtering */
+body[data-track=f] .t-e,body[data-track=e] .t-f{display:none!important}
+body[data-track=f] .tracks,body[data-track=e] .tracks{grid-template-columns:1fr}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.3px;white-space:nowrap}
+.pill.f{background:rgba(74,222,128,.13);color:var(--fr);border:1px solid rgba(74,222,128,.35)}
+.pill.e{background:rgba(167,139,250,.15);color:var(--ex);border:1px solid rgba(167,139,250,.4)}
+.pill.b{background:rgba(34,211,238,.1);color:var(--c1);border:1px solid rgba(34,211,238,.35)}
+
+/* hero */
+.hero{text-align:center;padding:70px 0 30px}
+.badge{display:inline-flex;gap:8px;align-items:center;padding:6px 15px;border:1px solid var(--line);border-radius:999px;font-size:.8rem;color:var(--muted);background:rgba(7,11,25,.6)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+.hero h1{font-size:clamp(2.1rem,5.4vw,4rem);line-height:1.07;margin:20px 0 14px;letter-spacing:-1.5px;font-weight:800}
+.hero .lead{color:var(--muted);font-size:clamp(1rem,1.8vw,1.2rem);max-width:800px;margin:0 auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.chip{font-size:.82rem;padding:6px 13px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px}
+.stat{padding:16px;border-radius:var(--r);background:var(--panel);border:1px solid var(--line)}
+.stat b{display:block;font-size:1.9rem;line-height:1.15}
+.stat span{color:var(--muted);font-size:.82rem}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* sections */
+section{scroll-margin-top:70px}
+.sec-head{margin:90px 0 26px;text-align:center}
+.eyebrow{display:inline-block;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--c1);padding:4px 13px;border-radius:999px;border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.06)}
+.sec-head h2{font-size:clamp(1.7rem,3.8vw,2.6rem);margin:12px 0 6px;letter-spacing:-.8px;line-height:1.18}
+.sec-head p{color:var(--muted);max-width:760px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;min-width:0}
+.card h3{margin:0 0 8px;font-size:1.12rem}
+.card h4{margin:14px 0 6px;font-size:.98rem}
+.card ul,.card ol{margin:6px 0;padding-left:20px}.card li{margin:5px 0}
+.card.f{border-top:3px solid var(--fr)}.card.e{border-top:3px solid var(--ex)}
+.grid2,.tracks{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.grid2,.grid3,.tracks{grid-template-columns:1fr}}
+.muted{color:var(--muted)}
+.callout{margin:14px 0;padding:12px 16px;border-radius:12px;font-size:.93rem}
+.callout b:first-child{display:block;font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px}
+.tip{background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.3)}.tip b:first-child{color:var(--warn)}
+.good{background:rgba(52,211,153,.07);border:1px solid rgba(52,211,153,.3)}.good b:first-child{color:var(--ok)}
+.warn{background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.3)}.warn b:first-child{color:var(--red)}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--c1);font-size:.74rem;text-transform:uppercase;letter-spacing:1px;background:rgba(255,255,255,.03)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:var(--mono);white-space:nowrap}
+
+/* flow diagram */
+.flow{background:#050814;border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.flow svg{width:100%;height:auto;display:block}
+.flow text{font-family:Inter,"Segoe UI",sans-serif}
+
+/* star schema */
+.star{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch}
+.tb{background:#0b1226;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.82rem}
+.tb b{display:block;font-family:var(--mono);font-size:.86rem;color:#c7d2fe}
+.tb span{color:var(--muted)}
+.tb.fact{border:2px solid var(--org);background:rgba(251,146,60,.08)}
+.tb.fact b{color:var(--org)}
+.tb.extra{border-style:dashed}
+@media(max-width:700px){.star{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.stats,.star{grid-template-columns:1fr}.stat b{font-size:1.6rem}.wrap{padding:0 14px}}
+.tb b,.stat b{overflow-wrap:anywhere}
+
+/* day sections */
+.day{margin-top:40px;scroll-margin-top:70px}
+.day-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.day-num{flex:none;width:62px;height:62px;border-radius:17px;display:grid;place-items:center;font-weight:800;font-size:1.05rem;background:var(--grad);color:#0b1020;text-align:center;line-height:1.05}
+.day-head h3{margin:0;font-size:clamp(1.3rem,2.8vw,1.75rem);letter-spacing:-.4px}
+.day-head p{margin:2px 0 0;color:var(--muted)}
+.concept{background:linear-gradient(135deg,rgba(34,211,238,.08),rgba(167,139,250,.08));border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin-bottom:16px}
+.concept h4{margin:0 0 6px;color:var(--c1);font-size:.78rem;text-transform:uppercase;letter-spacing:2px}
+.deliv{margin-top:12px;padding:12px 14px;border-radius:12px;background:#050814;border:1px solid var(--line)}
+.deliv b{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--ok)}
+.deliv label{display:flex;gap:8px;align-items:flex-start;margin:5px 0;font-size:.9rem;cursor:pointer}
+.deliv input{margin-top:5px;accent-color:#34d399}
+
+/* code */
+details.code{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#0a1022;overflow:hidden}
+details.code>summary{cursor:pointer;padding:9px 14px;font-size:.85rem;font-weight:600;color:#c7d2fe;list-style:none}
+details.code>summary::-webkit-details-marker{display:none}
+details.code>summary::before{content:"▸ ";color:var(--c2)}
+details.code[open]>summary::before{content:"▾ "}
+.cb-head{display:flex;align-items:center;gap:10px;padding:7px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+.cb-head .fn{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.cb-head button{margin-left:auto;font:700 .74rem Inter,sans-serif;padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
+pre.code{margin:0;padding:14px 16px;overflow:auto;font-size:.8rem;line-height:1.6;color:#dbe4ff;max-height:560px}
+pre.shell{margin:8px 0;padding:10px 14px;background:#050814;border:1px solid var(--line);border-radius:10px;font-size:.82rem;overflow:auto;color:#a7f3d0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--panel2);cursor:pointer;font:700 .9rem Inter,sans-serif}
+.btn.primary{background:var(--grad);color:#0b1020;border:0}
+details.ans{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--panel)}
+details.ans summary{cursor:pointer;font-weight:700}
+footer{margin:90px 0 30px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.flow .dot{display:none}}
+@media print{
+  body{background:#fff;color:#111;font-size:12px}body::before,.topbar,.switch,.cb-head button,.no-print{display:none!important}
+  .card,.stat,.tb,.concept,.deliv,details.code,pre.code,.tblwrap,details.ans{background:#fff!important;color:#111;border-color:#bbb}
+  pre.code,pre.shell{max-height:none;white-space:pre-wrap;color:#111;background:#f6f6f6!important}
+  .gt{color:#111;background:none}.sec-head{margin-top:30px}.day{break-inside:avoid-page}
+  th{color:#333}a{color:#111}p code,li code,td code{color:#333;background:#eee}
+}
+</style>
+</head>
+<body data-track="all">
+
+<header class="topbar">
+  <a class="brand" href="#top">AI Data + Docs Bootcamp<small>Vision Shiksha Academy</small></a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#overview">Overview</a><a href="#data">Data</a><a href="#documents">Documents</a><a href="#setup">Setup</a>
+    <a href="#plan">4-day plan</a><a href="#answers">Answer key</a><a href="#capstone">Capstone</a><a href="#instructor">Instructor</a>
+  </nav>
+  <div class="switch" role="group" aria-label="Show track">
+    <button data-set="all" class="on">Both tracks</button>
+    <button data-set="f">🌱 Fresher</button>
+    <button data-set="e">🚀 Experienced</button>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+<section class="hero">
+  <span class="badge"><i></i>4-day bootcamp · Python on your laptop · No cloud account needed</span>
+  <h1>Analyse <span class="gt">Oracle's data</span>.<br>Question <span class="gt">Oracle's documents</span>.</h1>
+  <p class="lead">Learners analyse four years of sales from Oracle's official <b>Sales History (SH)</b> sample database. Then they build an AI assistant that answers questions from Oracle documents, <b>with sources</b>. One classroom, two tracks: <span class="pill f">🌱 Fresher</span> and <span class="pill e">🚀 Experienced</span>.</p>
+  <div class="chips">
+    <span class="chip">🐍 Python · pandas</span><span class="chip">🦆 DuckDB SQL</span><span class="chip">🔎 Search + RAG</span>
+    <span class="chip">🦙 Ollama (free, runs offline)</span><span class="chip">📊 Charts &amp; insights</span><span class="chip">🧾 Answers with citations</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><b class="gt">918,843</b><span>sales rows (2019–2022)</span></div>
+    <div class="stat"><b class="gt">9</b><span>Oracle sample tables</span></div>
+    <div class="stat"><b class="gt">2</b><span>Oracle documents + 4,295 customer comments</span></div>
+    <div class="stat"><b class="gt">4 days</b><span>2 tracks, 1 capstone</span></div>
+  </div>
+  <p class="no-print" style="margin-top:22px"><button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button></p>
+</section>
+
+<!-- ============ OVERVIEW ============ -->
+<section id="overview">
+  <div class="sec-head"><span class="eyebrow">The big picture</span>
+    <h2>What learners build in <span class="gt">4 days</span></h2>
+    <p>The capstone is one assistant with two paths. Number questions go to the <b>data</b>. "What does this mean?" questions go to the <b>documents</b>. Every answer shows its evidence.</p></div>
+
+  <div class="flow" role="img" aria-label="Flow: a question goes to a router; data questions run pandas or SQL and return a table or chart; document questions search document chunks, an AI model writes the answer, and the answer is returned with citations.">
+    <svg viewBox="0 0 1000 270">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#64748b"/></marker>
+      </defs>
+      <g stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#ah)">
+        <path id="p0" d="M170,135 H240"/>
+        <path id="p1" d="M380,120 C420,120 420,55 470,55"/>
+        <path id="p2" d="M380,150 C420,150 420,215 470,215"/>
+        <path id="p3" d="M690,55 H770"/>
+        <path id="p4" d="M690,215 H770"/>
+      </g>
+      <g font-size="15" font-weight="700" text-anchor="middle">
+        <rect x="20" y="105" width="150" height="60" rx="14" fill="#111a33" stroke="#22d3ee"/>
+        <text x="95" y="131" fill="#e5e9f5">❓ Question</text><text x="95" y="151" fill="#9aa6c2" font-size="12" font-weight="500">typed by a user</text>
+        <rect x="240" y="100" width="140" height="70" rx="14" fill="#111a33" stroke="#fbbf24"/>
+        <text x="310" y="130" fill="#e5e9f5">🧭 Router</text><text x="310" y="150" fill="#9aa6c2" font-size="12" font-weight="500">data or documents?</text>
+        <rect x="470" y="20" width="220" height="70" rx="14" fill="#1a1406" stroke="#fb923c"/>
+        <text x="580" y="49" fill="#fb923c">📊 Data path</text><text x="580" y="70" fill="#9aa6c2" font-size="12" font-weight="500">pandas / DuckDB SQL on SH tables</text>
+        <rect x="470" y="180" width="220" height="70" rx="14" fill="#140f24" stroke="#a78bfa"/>
+        <text x="580" y="209" fill="#a78bfa">📄 Document path</text><text x="580" y="230" fill="#9aa6c2" font-size="12" font-weight="500">search chunks → AI writes answer</text>
+        <rect x="770" y="20" width="210" height="70" rx="14" fill="#0b1d17" stroke="#34d399"/>
+        <text x="875" y="49" fill="#34d399">Table + chart</text><text x="875" y="70" fill="#9aa6c2" font-size="12" font-weight="500">shows the SQL / code used</text>
+        <rect x="770" y="180" width="210" height="70" rx="14" fill="#0b1d17" stroke="#34d399"/>
+        <text x="875" y="209" fill="#34d399">Answer + citations</text><text x="875" y="230" fill="#9aa6c2" font-size="12" font-weight="500">or "not found in documents"</text>
+      </g>
+      <g class="dot">
+        <circle r="6" fill="#22d3ee"><animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.25;1" calcMode="linear"><mpath href="#p0"/></animateMotion></circle>
+        <circle r="6" fill="#fb923c" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.25;0.26;0.6;0.61" dur="4s" repeatCount="indefinite"/><animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.25;0.6;1" calcMode="linear"><mpath href="#p1"/></animateMotion></circle>
+        <circle r="6" fill="#a78bfa" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.25;0.26;0.6;0.61" dur="4s" repeatCount="indefinite"/><animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.25;0.6;1" calcMode="linear"><mpath href="#p2"/></animateMotion></circle>
+        <circle r="6" fill="#34d399" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.6;0.61;0.95;0.96" dur="4s" repeatCount="indefinite"/><animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.6;0.95;1" calcMode="linear"><mpath href="#p3"/></animateMotion></circle>
+        <circle r="6" fill="#34d399" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.6;0.61;0.95;0.96" dur="4s" repeatCount="indefinite"/><animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.6;0.95;1" calcMode="linear"><mpath href="#p4"/></animateMotion></circle>
+      </g>
+    </svg>
+  </div>
+
+  <div class="tracks" style="margin-top:22px">
+    <div class="card f t-f">
+      <h3><span class="pill f">🌱 Fresher track</span></h3>
+      <p class="muted" style="margin:6px 0">For college students and career-starters who are new to data and AI.</p>
+      <h4>You need</h4><ul><li>Basic Python: variables, lists, functions, <code>if</code>, loops</li><li>A laptop with 8 GB RAM (16 GB is better)</li></ul>
+      <h4>You will learn</h4><ul><li>pandas: load, join, clean, group and chart</li><li>Turn numbers into plain-English insights</li><li>How document search works (TF-IDF, a simple word-matching method)</li><li>Ask a local AI model to answer <b>only</b> from your documents, with sources</li></ul>
+      <h4>You leave with</h4><ul><li>4 notebooks, 4+ charts, an insights page and a working <code>ask()</code> assistant</li></ul>
+    </div>
+    <div class="card e t-e">
+      <h3><span class="pill e">🚀 Experienced track</span></h3>
+      <p class="muted" style="margin:6px 0">For working analysts and developers who already know Python and SQL.</p>
+      <h4>You need</h4><ul><li>Comfortable with pandas and SQL joins / GROUP BY</li><li>A laptop with 16 GB RAM recommended</li></ul>
+      <h4>You will learn</h4><ul><li>DuckDB analytics: data-quality checks, window functions, profit, customer segments</li><li>Retrieval on Oracle's 100-plus-page annual report: chunking, BM25 (keyword ranking), embeddings (meaning-based search) and a hybrid of both</li><li>Measuring RAG quality: retrieval hit rate, correctness, citations, refusals</li><li>Turning questions into SQL safely, a router and a Streamlit app</li></ul>
+      <h4>You leave with</h4><ul><li>A Git repository with a tested pipeline, an evaluation report and a demo app</li></ul>
+    </div>
+  </div>
+  <div class="callout tip"><b>Mixed classroom? Use buddies</b>Seat learners in groups of three: one experienced learner with two freshers. Every day ends with a 30-minute <b>teach-back</b>: each experienced learner explains their solution to their two freshers in simple words. Freshers learn faster, and experienced learners prove they really understand.</div>
+</section>
+
+<!-- ============ DATA ============ -->
+<section id="data">
+  <div class="sec-head"><span class="eyebrow">The data</span>
+    <h2>Oracle's <span class="gt">Sales History (SH)</span> sample schema</h2>
+    <p>This is Oracle's official sample data set, published at <a href="https://github.com/oracle-samples/db-sample-schemas" target="_blank" rel="noopener">github.com/oracle-samples/db-sample-schemas</a> under the <b>MIT licence</b>. It describes a fictional company that sells sports equipment (baseball, golf, soccer, tennis, cricket) worldwide through four sales channels.</p></div>
+
+  <div class="callout good"><b>The business story</b>You have just joined the company as an analyst. Leadership wants two things by Friday: (1) a clear review of <b>2019–2022 sales and profit</b>, and (2) an assistant that answers questions from the <b>data and the documents</b>, and never makes things up.</div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>Star schema: one fact table, many lookups</h3>
+      <p class="muted" style="margin-top:0">A <b>fact</b> table records events (each sale). <b>Dimension</b> tables describe who, what, when and how.</p>
+      <div class="star">
+        <div class="tb"><b>TIMES</b><span>1,826 days · TIME_ID</span></div>
+        <div class="tb"><b>PRODUCTS</b><span>72 products · PROD_ID</span></div>
+        <div class="tb"><b>CHANNELS</b><span>5 channels · CHANNEL_ID</span></div>
+        <div class="tb"><b>PROMOTIONS</b><span>503 promos · PROMO_ID</span></div>
+        <div class="tb fact"><b>SALES ★</b><span>918,843 rows · the fact table</span></div>
+        <div class="tb fact"><b>COSTS ★</b><span>82,112 rows · unit cost &amp; price</span></div>
+        <div class="tb"><b>CUSTOMERS</b><span>55,500 · CUST_ID</span></div>
+        <div class="tb"><b>COUNTRIES</b><span>35 · via CUSTOMERS</span></div>
+        <div class="tb extra"><b>SUPPLEMENTARY_<br>DEMOGRAPHICS</b><span>4,500 survey rows + free-text COMMENTS</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>The 9 files</h3>
+      <div class="tblwrap"><table>
+        <tr><th>File</th><th>Rows</th><th>What one row means</th></tr>
+        <tr><td><code>sales.csv</code></td><td class="n">918,843</td><td>One item sold: product, customer, day, channel, promotion, amount</td></tr>
+        <tr><td><code>costs.csv</code></td><td class="n">82,112</td><td>Unit cost and price of a product on a day, channel and promotion</td></tr>
+        <tr><td><code>customers.csv</code></td><td class="n">55,500</td><td>A customer: gender, birth year, city, country, income, credit limit</td></tr>
+        <tr><td><code>supplementary_demographics.csv</code></td><td class="n">4,500</td><td>Survey answers + a customer comment</td></tr>
+        <tr><td><code>times.csv</code></td><td class="n">1,826</td><td>A calendar day with weeks, months, quarters and fiscal periods</td></tr>
+        <tr><td><code>promotions.csv</code></td><td class="n">503</td><td>A promotion: name, category, cost, dates</td></tr>
+        <tr><td><code>products.csv</code>*</td><td class="n">72</td><td>A product: name, subcategory, category, list price</td></tr>
+        <tr><td><code>countries.csv</code>*</td><td class="n">35</td><td>A country with its subregion and region</td></tr>
+        <tr><td><code>channels.csv</code>*</td><td class="n">5</td><td>Direct Sales, Tele Sales, Catalog, Internet, Partners</td></tr>
+      </table></div>
+      <p class="muted" style="font-size:.82rem;margin:8px 0 0">* Oracle ships these three only as SQL <code>INSERT</code> statements. The setup script turns them into CSV.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>🕵️ Data quirks learners will discover (real, verified in the files)</h3>
+    <p class="muted" style="margin-top:0">These are the "messy data" lessons. Freshers should find at least 5. Experienced learners should find and explain all 10.</p>
+    <div class="tblwrap"><table>
+      <tr><th>#</th><th>Quirk</th><th>Why it matters</th></tr>
+      <tr><td>1</td><td>Every line of <code>sales.csv</code> ends with trailing spaces</td><td>DuckDB reads <code>AMOUNT_SOLD</code> as text (VARCHAR). pandas copes. Always check column types.</td></tr>
+      <tr><td>2</td><td><code>QUANTITY_SOLD</code> is always 1</td><td>"Units sold" is simply the number of rows.</td></tr>
+      <tr><td>3</td><td><code>PROMO_ID = 999</code> means "NO PROMOTION", with placeholder dates of 9999-01-01</td><td>96.6% of sales have no promotion. Leave the placeholder dates out of any date calculations.</td></tr>
+      <tr><td>4</td><td>2,804 sales rows ($366,555) have no matching row in <code>costs</code></td><td>Profit can be calculated for 916,039 rows only. Oracle's own <code>PROFITS</code> view drops them too.</td></tr>
+      <tr><td>5</td><td><code>CUST_MARITAL_STATUS</code> is missing for 17,506 customers; <code>CUST_INCOME_LEVEL</code> for 41</td><td>Decide: fill as "unknown" or exclude, and write the decision down.</td></tr>
+      <tr><td>6</td><td><code>CUST_SRC_ID</code> and <code>CUST_EFF_TO</code> are completely empty</td><td>Columns that are entirely empty can be dropped.</td></tr>
+      <tr><td>7</td><td>Only 7,059 of the 55,500 customers ever bought something</td><td>"Customers" and "buyers" are different metrics.</td></tr>
+      <tr><td>8</td><td>The Catalog channel has zero sales; the Middle East region has only $904</td><td>Tiny groups produce misleading percentages.</td></tr>
+      <tr><td>9</td><td><code>HOUSEHOLD_SIZE</code> is stored as text ranges ("4-5", "9+")</td><td>It is a category, not a number, so you can't average it.</td></tr>
+      <tr><td>10</td><td>4,295 comments but only 44 unique texts</td><td>Classify the 44 unique texts once with AI, not 4,295 rows. This saves time and cost.</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ============ DOCUMENTS ============ -->
+<section id="documents">
+  <div class="sec-head"><span class="eyebrow">The documents</span>
+    <h2>Oracle documents for <span class="gt">question answering</span></h2>
+    <p>Document Q&amp;A means: find the right passage, then answer <b>only</b> from it and show where it came from.</p></div>
+
+  <div class="grid3">
+    <div class="card">
+      <span class="pill b">Both tracks</span>
+      <h3 style="margin-top:10px">📘 SH schema README</h3>
+      <p class="muted" style="margin:0 0 8px">Oracle · MIT licence · about 17,000 characters</p>
+      <p>Oracle's own description of the Sales History schema: every table, column, key and relationship. It is effectively the <b>data dictionary</b> for the data you analyse.</p>
+      <p class="muted" style="font-size:.86rem;margin-bottom:0">Example: <i>"Which SH tables are partitioned?"</i> · <i>"What view does SH include?"</i></p>
+    </div>
+    <div class="card">
+      <span class="pill e">🚀 Experienced</span> <span class="pill f">🌱 stretch</span>
+      <h3 style="margin-top:10px">📗 Oracle Form 10-K, FY2026</h3>
+      <p class="muted" style="margin:0 0 8px">Oracle Corporation · public SEC filing (22 Jun 2026) · about 419,000 characters</p>
+      <p>Oracle's annual report for the year ended 31 May 2026: business, risks, revenue tables and employees. It is long and full of numbers, so it is a realistic test for search.</p>
+      <p class="muted" style="font-size:.86rem;margin-bottom:0">Example: <i>"What were total revenues in fiscal 2026?"</i> · <i>"How many employees?"</i></p>
+    </div>
+    <div class="card">
+      <span class="pill b">Both tracks</span>
+      <h3 style="margin-top:10px">💬 Customer comments</h3>
+      <p class="muted" style="margin:0 0 8px">SH data · <code>COMMENTS</code> column · 4,295 comments</p>
+      <p>Free-text feedback such as <i>"Thanks but even with your discounts, your products are too expensive."</i> Learners tag each comment by theme and sentiment, then link the results back to the numbers.</p>
+      <p class="muted" style="font-size:.86rem;margin-bottom:0">Example: <i>"Do affinity-card holders complain less?"</i></p>
+    </div>
+  </div>
+  <div class="callout warn"><b>The golden rule for this bootcamp</b><b style="display:inline;font-size:1rem;letter-spacing:0;text-transform:none;color:var(--ink)">No source, no answer.</b> If the assistant cannot point to the passage it used, it must say "not found". In every demo, ask at least one question that the documents cannot answer, and the assistant must refuse it.</div>
+  <p class="muted" style="font-size:.84rem">Licences: Oracle sample schemas © 2023 Oracle, MIT licence. Form 10-K is a public filing on <a href="https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm" target="_blank" rel="noopener">SEC EDGAR</a>; an unchanged copy is included in the kit's <code>docs/</code> folder as reading material.</p>
+</section>
+
+<!-- ============ SETUP ============ -->
+<section id="setup">
+  <div class="sec-head"><span class="eyebrow">Day 0 · pre-work (one week before)</span>
+    <h2>Set up once, <span class="gt">then just learn</span></h2>
+    <p>Everything runs on the learner's laptop with free tools. Finish this before Day 1. Downloading the AI models during class wastes the morning.</p></div>
+  <div class="callout good"><b>📦 Ready-made kit</b>The <code>Oracle_AI_Bootcamp_Kit</code> repository already contains Oracle's data, both documents, the golden test questions, starter notebooks/scripts (<code>fresher/</code>, <code>experienced/</code>) and complete instructor solutions (<code>solutions/</code>). With the kit, learners do steps 1–2, run <code>python check_setup.py</code> and skip step 4. Kit files find the <code>data/</code> folder by themselves, so they work from any subfolder.</div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3>1 · Install the tools</h3>
+      <ol>
+        <li><b>Python 3.11 or newer</b> (<a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a>), <b>VS Code</b> with the Python + Jupyter extensions.</li>
+        <li>Create a project folder, e.g. <code>oracle-ai-bootcamp</code>, and open it in VS Code.</li>
+        <li>Install the Python packages:
+          <div class="t-f"><span class="pill f">🌱 Fresher</span><pre class="shell">pip install pandas matplotlib scikit-learn jupyter ollama</pre></div>
+          <div class="t-e"><span class="pill e">🚀 Experienced</span><pre class="shell">pip install pandas matplotlib scikit-learn jupyter ollama duckdb beautifulsoup4 rank_bm25 numpy streamlit</pre></div>
+        </li>
+        <li>Install <b>Ollama</b> from <a href="https://ollama.com/download" target="_blank" rel="noopener">ollama.com/download</a>, then download the models:
+<pre class="shell">ollama pull llama3.2            # 2.0 GB chat model (both tracks)
+ollama pull nomic-embed-text    # 274 MB embedding model (experienced)
+ollama run llama3.2 "Say hello in one line"   # test: must reply</pre></li>
+      </ol>
+      <div class="callout tip"><b>Office or college network?</b>If <code>pip</code> fails with <code>CERTIFICATE_VERIFY_FAILED</code>, the network inspects SSL traffic. Use your computer's trusted certificates instead of turning off security:<br><code>pip install --use-feature=truststore pandas ...</code></div>
+    </div>
+    <div class="card">
+      <h3>2 · Check the laptop</h3>
+      <div class="tblwrap"><table>
+        <tr><th></th><th>Minimum</th><th>Recommended</th></tr>
+        <tr><td>RAM</td><td>8 GB</td><td>16 GB (experienced)</td></tr>
+        <tr><td>Free disk</td><td>5 GB</td><td>10 GB</td></tr>
+        <tr><td>Chat model</td><td><code>llama3.2:1b</code> (1.3 GB)</td><td><code>llama3.2</code> (3B, 2.0 GB)</td></tr>
+        <tr><td>Internet</td><td colspan="2">Needed only for setup (about 90 MB of data + the models). After that, everything works offline.</td></tr>
+      </table></div>
+      <div class="callout good"><b>Laptop too slow for AI?</b>Nothing is lost. The search part still works without AI and shows the best passages. Learners can read the answer from them. They are graded on the same questions.</div>
+      <h3 style="margin-top:16px">3 · Folder layout</h3>
+<pre class="shell" style="color:#c7d2fe">oracle-ai-bootcamp/
+├── get_oracle_sh_data.py      ← run once (below)
+├── data/oracle_sh/            ← 9 CSV files · READ-ONLY
+├── docs/                      ← sh_README.md (+ the 10-K for experienced)
+├── outputs/                   ← charts, reports, cached vectors
+├── *.ipynb / *.py             ← your work (keep in this folder: paths are relative)
+└── README.md                  ← your project summary (Day 4)</pre>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>4 · Download Oracle's data <span class="pill b">Both tracks</span></h3>
+    <p class="muted" style="margin-top:0">Save this as <code>get_oracle_sh_data.py</code> in the project folder and run <code>python get_oracle_sh_data.py</code>. It downloads the SH files and the README from Oracle's GitHub, then turns the three INSERT-only tables into CSV files. Expected output: <code>channels.csv: 5 rows</code>, <code>countries.csv: 35 rows</code>, <code>products.csv: 72 rows</code>.</p>
+    <details class="code" open><summary>get_oracle_sh_data.py</summary>
+<pre class="code" data-file="get_oracle_sh_data.py" data-run="S0"><code>"""Day 0 - download Oracle's Sales History (SH) sample data + its README (MIT licence)."""
+import csv, io, re, urllib.request
+from pathlib import Path
+
+BASE = "https://raw.githubusercontent.com/oracle-samples/db-sample-schemas/main/sales_history/"
+DATA, DOCS = Path("data/oracle_sh"), Path("docs")
+for folder in (DATA, DOCS, Path("outputs")):
+    folder.mkdir(parents=True, exist_ok=True)
+
+def download(name, target):
+    if not target.exists():
+        print("downloading", name)
+        urllib.request.urlretrieve(BASE + name, target)
+
+for name in ["sales", "customers", "times", "promotions", "costs", "supplementary_demographics"]:
+    download(f"{name}.csv", DATA / f"{name}.csv")
+download("README.md", DOCS / "sh_README.md")
+
+# products, channels and countries are only shipped as SQL INSERT statements -> convert to CSV
+sql = urllib.request.urlopen(BASE + "sh_populate.sql").read().decode("utf-8")
+COLUMNS = {
+    "channels": "channel_id channel_desc channel_class channel_class_id channel_total channel_total_id",
+    "countries": "country_id country_iso_code country_name country_subregion country_subregion_id "
+                 "country_region country_region_id country_total country_total_id",
+    "products": "prod_id prod_name prod_desc prod_subcategory prod_subcategory_id prod_subcategory_desc "
+                "prod_category prod_category_id prod_category_desc prod_weight_class prod_unit_of_measure "
+                "prod_pack_size supplier_id prod_status prod_list_price prod_min_price prod_total "
+                "prod_total_id prod_src_id prod_eff_from prod_eff_to prod_valid",
+}
+for table, cols in COLUMNS.items():
+    rows = []
+    for values in re.findall(rf"INSERT INTO {table} VALUES\s*\((.*?)\);", sql, re.S | re.I):
+        values = re.sub(r"to_date\('(\d{4}-\d{2}-\d{2})[^']*',\s*'[^']*'\)", r"'\1'", values)
+        line = " ".join(values.split())
+        rows.append(next(csv.reader(io.StringIO(line), quotechar="'", skipinitialspace=True)))
+    with open(DATA / f"{table}.csv", "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(c.upper() for c in cols.split())
+        writer.writerows([v.strip() for v in row] for row in rows)
+    print(f"{table}.csv: {len(rows)} rows")
+
+print("Ready:", DATA.resolve())</code></pre></details>
+  </div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section id="plan">
+  <div class="sec-head"><span class="eyebrow">The 4-day plan</span>
+    <h2>Same topics, <span class="gt">two depths</span></h2>
+    <p>Concept sessions are taught to everyone together. Labs split by track. Use the switch at the top to show only one track.</p></div>
+
+  <div class="tblwrap">
+    <table>
+      <tr><th>Day</th><th>Theme</th><th><span class="pill f">🌱 Fresher</span></th><th><span class="pill e">🚀 Experienced</span></th><th>Checkpoint</th></tr>
+      <tr><td><b>1</b></td><td>Meet the data</td><td>pandas: load, inspect, merge, missing values</td><td>DuckDB: load, fix types, automated data-quality checks, PROFITS view</td><td>918,843 rows · $98,205,831.21</td></tr>
+      <tr><td><b>2</b></td><td>Analyse &amp; tell the story</td><td>groupby, pivot, 4 charts, 5 insights</td><td>Window functions, profit margin, promotions, RFM segments (by recency, frequency, spend), dashboard</td><td>2022 = $28.14 M (+18.4%)</td></tr>
+      <tr><td><b>3</b></td><td>Ask your documents</td><td>TF-IDF search on the README + local AI answers with [S1] citations; tag comments with keyword rules</td><td>10-K: chunking, BM25 + embedding hybrid search, grounded answers, evaluation; AI labels comments as JSON</td><td>Golden questions answered with sources; unknown question refused</td></tr>
+      <tr><td><b>4</b></td><td>One assistant + demo</td><td><code>ask()</code> with keyword routing → pandas or documents</td><td>AI router + locked-down question-to-SQL + RAG in a Streamlit app, evaluated on 15 questions</td><td>Live demo (5 min fresher / 7 min experienced)</td></tr>
+    </table>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>⏰ Daily rhythm (same every day)</h3>
+    <div class="tblwrap"><table>
+      <tr><th>Time</th><th>Block</th><th>Who</th></tr>
+      <tr><td class="n">09:30 – 10:00</td><td>Warm-up quiz + recap of yesterday's checkpoint</td><td>Everyone</td></tr>
+      <tr><td class="n">10:00 – 11:00</td><td><b>Concept session</b> (whiteboard + live demo)</td><td>Everyone</td></tr>
+      <tr><td class="n">11:00 – 13:00</td><td>Lab block 1</td><td>Tracks split</td></tr>
+      <tr><td class="n">13:00 – 14:00</td><td>Lunch</td><td></td></tr>
+      <tr><td class="n">14:00 – 16:00</td><td>Lab block 2</td><td>Tracks split</td></tr>
+      <tr><td class="n">16:00 – 16:30</td><td><b>Buddy teach-back</b>: each experienced learner explains their solution to their two freshers</td><td>Groups of 3</td></tr>
+      <tr><td class="n">16:30 – 17:00</td><td>Show &amp; tell + checkpoint numbers</td><td>Everyone</td></tr>
+    </table></div>
+  </div>
+
+  <!-- ---------- DAY 1 ---------- -->
+  <div class="day" id="day1">
+    <div class="day-head"><div class="day-num">DAY<br>1</div><div><h3>Meet the data</h3><p>Load Oracle's SH tables, understand the star schema and prove the numbers are right before analysing anything.</p></div></div>
+    <div class="concept"><h4>Concept session · everyone</h4>
+      <p style="margin:0">Fact vs dimension tables · primary and foreign keys · how a join adds product names to a sale · why analysts check <b>control totals</b> before making any chart. <b>Live demo:</b> open <code>sales.csv</code> in a text editor and spot the trailing spaces (quirk #1).</p></div>
+    <div class="tracks">
+      <div class="card f t-f">
+        <span class="pill f">🌱 Fresher lab</span>
+        <ol>
+          <li>Run <code>get_oracle_sh_data.py</code>; open a new notebook <code>01_load.ipynb</code>.</li>
+          <li>Load 5 tables with pandas and look at <code>.shape</code>, <code>.head()</code> and <code>.info()</code>.</li>
+          <li>Count missing values in <code>customers</code>. Which 2 columns are completely empty?</li>
+          <li>Join sales with products, channels, customers and countries into one table, <code>df</code>.</li>
+          <li>Check the control totals: <b>918,843 rows</b> and <b>$98,205,831.21</b>.</li>
+          <li>Start <code>cleaning_log.md</code>: write down 5 quirks you found and what you decided to do.</li>
+        </ol>
+        <details class="code"><summary>Starter code: 01_load.ipynb</summary>
+<pre class="code" data-file="01_load.ipynb" data-run="F1"><code>import pandas as pd
+
+D = "data/oracle_sh/"
+sales     = pd.read_csv(D + "sales.csv", parse_dates=["TIME_ID"])
+products  = pd.read_csv(D + "products.csv")
+channels  = pd.read_csv(D + "channels.csv")
+customers = pd.read_csv(D + "customers.csv", low_memory=False)
+countries = pd.read_csv(D + "countries.csv")
+
+print(sales.shape)          # (rows, columns)
+print(sales.head())
+sales.info()
+
+# Which customer columns have missing values?
+print(customers.isna().sum().sort_values(ascending=False).head(5))
+
+# One wide table: every sale + product, channel, customer and country details
+df = (sales
+      .merge(products[["PROD_ID", "PROD_NAME", "PROD_CATEGORY"]], on="PROD_ID")
+      .merge(channels[["CHANNEL_ID", "CHANNEL_DESC"]], on="CHANNEL_ID")
+      .merge(customers[["CUST_ID", "CUST_GENDER", "CUST_YEAR_OF_BIRTH", "COUNTRY_ID"]], on="CUST_ID")
+      .merge(countries[["COUNTRY_ID", "COUNTRY_NAME", "COUNTRY_REGION"]], on="COUNTRY_ID"))
+
+# Control totals - must match the answer key
+print(len(df))                             # 918843
+print(round(df["AMOUNT_SOLD"].sum(), 2))   # 98205831.21</code></pre></details>
+        <div class="deliv"><b>End of day 1</b>
+          <label><input type="checkbox" data-k="f1a"> Notebook runs top to bottom without errors</label>
+          <label><input type="checkbox" data-k="f1b"> Both control totals match</label>
+          <label><input type="checkbox" data-k="f1c"> <code>cleaning_log.md</code> lists 5 quirks + decisions</label>
+        </div>
+      </div>
+      <div class="card e t-e">
+        <span class="pill e">🚀 Experienced lab</span>
+        <ol>
+          <li>Load all 9 CSV files into a DuckDB database file, <code>sh.duckdb</code>.</li>
+          <li>Find out why <code>AMOUNT_SOLD</code> is VARCHAR and fix it in the load step, not by hand.</li>
+          <li>Write automated checks: row counts, duplicate keys, orphan foreign keys (sales whose customer doesn't exist), sales without cost, quantity ≠ 1.</li>
+          <li>Recreate Oracle's <code>PROFITS</code> view (sales joined to costs) and add a <code>profit</code> column.</li>
+          <li>Write a data-quality report covering all 10 quirks, each with its impact and decision.</li>
+        </ol>
+        <details class="code"><summary>Starter code: 01_load_and_checks.py</summary>
+<pre class="code" data-file="01_load_and_checks.py" data-run="E1"><code>import duckdb
+
+D = "data/oracle_sh/"
+con = duckdb.connect("sh.duckdb")
+TABLES = ["sales", "costs", "customers", "products", "channels", "countries",
+          "promotions", "times", "supplementary_demographics"]
+for t in TABLES:
+    con.execute(f"CREATE OR REPLACE TABLE {t} AS SELECT * FROM read_csv_auto('{D}{t}.csv')")
+
+print(con.sql("DESCRIBE sales").df())    # AMOUNT_SOLD is VARCHAR - why?
+print(con.execute("SELECT amount_sold FROM sales LIMIT 1").fetchall())   # trailing spaces!
+
+con.execute("""CREATE OR REPLACE TABLE sales AS
+    SELECT * REPLACE (CAST(TRIM(amount_sold) AS DECIMAL(10, 2)) AS amount_sold) FROM sales""")
+
+def one(sql):
+    return con.execute(sql).fetchall()[0][0]   # fetchall() finishes the result (DuckDB 2.x)
+
+checks = {
+    "sales rows":                  (one("SELECT COUNT(*) FROM sales"), 918843),
+    "total amount_sold":           (float(one("SELECT SUM(amount_sold) FROM sales")), 98205831.21),
+    "duplicate customer ids":      (one("SELECT COUNT(*) - COUNT(DISTINCT cust_id) FROM customers"), 0),
+    "sales with unknown customer": (one("SELECT COUNT(*) FROM sales ANTI JOIN customers USING (cust_id)"), 0),
+    "sales with no cost row":      (one("SELECT COUNT(*) FROM sales ANTI JOIN costs "
+                                        "USING (prod_id, time_id, promo_id, channel_id)"), 2804),
+    "rows where quantity != 1":    (one("SELECT COUNT(*) FROM sales WHERE quantity_sold &lt;&gt; 1"), 0),
+}
+for name, (got, expected) in checks.items():
+    print("OK " if got == expected else "BAD", f"{name}: {got} (expected {expected})")
+
+# Same logic as Oracle's PROFITS view (inner join drops the 2,804 rows without cost)
+con.execute("""CREATE OR REPLACE VIEW profits AS
+    SELECT s.*, c.unit_cost, c.unit_price,
+           c.unit_cost * s.quantity_sold                 AS total_cost,
+           s.amount_sold - c.unit_cost * s.quantity_sold AS profit
+    FROM sales s JOIN costs c USING (prod_id, time_id, promo_id, channel_id)""")
+print(con.sql("SELECT COUNT(*) AS n_rows, ROUND(SUM(profit) / 1e6, 2) AS profit_m FROM profits").df())
+con.close()</code></pre></details>
+        <div class="callout tip"><b>DuckDB 2.x note</b>Results from <code>con.sql()</code> have no <code>.fetchone()</code>, and an unfinished <code>con.execute(...).fetchone()</code> result blocks the next <code>con.sql()</code>. Use <code>con.execute(sql).fetchall()</code>, or <code>con.sql(sql).df()</code> for a DataFrame.</div>
+        <div class="deliv"><b>End of day 1</b>
+          <label><input type="checkbox" data-k="e1a"> <code>sh.duckdb</code> is rebuilt by one script (no manual steps)</label>
+          <label><input type="checkbox" data-k="e1b"> All checks print OK; profit = $20.12 M on 916,039 rows</label>
+          <label><input type="checkbox" data-k="e1c"> Data-quality report covers all 10 quirks</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------- DAY 2 ---------- -->
+  <div class="day" id="day2">
+    <div class="day-head"><div class="day-num">DAY<br>2</div><div><h3>Analyse &amp; tell the story</h3><p>Answer business questions, draw honest charts and write insights a manager can act on.</p></div></div>
+    <div class="concept"><h4>Concept session · everyone</h4>
+      <p style="margin:0">Question → metric → group → compare → chart → <b>"so what?"</b> · choosing the right chart · using GitHub Copilot or ChatGPT to <i>draft</i> code, then <b>verifying every number</b> against the checkpoints. Insight template: <i>what happened · by how much · why it matters · what to do next.</i> Example: <i>"Sales fell 7.7% in 2020 and then recovered: 2022 was the best year at $28.14 M (+18.4%)."</i></p></div>
+    <div class="tracks">
+      <div class="card f t-f">
+        <span class="pill f">🌱 Fresher lab</span>
+        <ol>
+          <li>Sales by <b>year</b> and growth vs the previous year.</li>
+          <li>Sales by <b>channel</b>, <b>category</b> and <b>region</b>.</li>
+          <li>Top 5 <b>countries</b> and top 10 <b>products</b>.</li>
+          <li>Sales by customer <b>age band</b> and <b>gender</b>.</li>
+          <li>What share of sales had <b>no promotion</b> (<code>PROMO_ID == 999</code>)?</li>
+          <li>Make 4 charts, save them to <code>outputs/</code>, and write 5 insights using the template.</li>
+        </ol>
+        <details class="code"><summary>Starter code: 02_analysis.ipynb (continue from Day 1)</summary>
+<pre class="code" data-file="02_analysis.ipynb" data-run="F2"><code>import matplotlib.pyplot as plt
+
+df["YEAR"] = df["TIME_ID"].dt.year
+def in_millions(s):
+    return (s / 1e6).round(2)
+
+by_year = df.groupby("YEAR")["AMOUNT_SOLD"].sum()
+print(in_millions(by_year))
+print((by_year.pct_change() * 100).round(1))      # growth vs previous year, %
+
+by_channel  = df.groupby("CHANNEL_DESC")["AMOUNT_SOLD"].sum().sort_values()
+by_category = df.groupby("PROD_CATEGORY")["AMOUNT_SOLD"].sum().sort_values()
+print(in_millions(df.groupby("COUNTRY_NAME")["AMOUNT_SOLD"].sum().nlargest(5)))
+
+# Category x year table
+print(in_millions(df.pivot_table(index="PROD_CATEGORY", columns="YEAR",
+                                 values="AMOUNT_SOLD", aggfunc="sum")))
+
+# Age at the time of purchase, grouped into bands
+age = df["YEAR"] - df["CUST_YEAR_OF_BIRTH"]
+df["AGE_BAND"] = pd.cut(age, bins=[0, 30, 45, 60, 100], labels=["18-30", "31-45", "46-60", "61+"])
+print(in_millions(df.groupby("AGE_BAND", observed=True)["AMOUNT_SOLD"].sum()))
+
+print("No-promotion share:", round((df["PROMO_ID"] == 999).mean() * 100, 1), "%")
+
+fig, ax = plt.subplots(1, 3, figsize=(15, 4))
+in_millions(by_year).plot.bar(ax=ax[0], title="Sales by year ($ M)", color="#38bdf8")
+in_millions(by_channel).plot.barh(ax=ax[1], title="Sales by channel ($ M)", color="#a78bfa")
+in_millions(by_category).plot.barh(ax=ax[2], title="Sales by category ($ M)", color="#f472b6")
+plt.tight_layout()
+plt.savefig("outputs/sales_overview.png", dpi=150)
+plt.show()</code></pre></details>
+        <div class="deliv"><b>End of day 2</b>
+          <label><input type="checkbox" data-k="f2a"> 8 business questions answered in the notebook</label>
+          <label><input type="checkbox" data-k="f2b"> 4 charts saved in <code>outputs/</code> with titles and units</label>
+          <label><input type="checkbox" data-k="f2c"> <code>insights.md</code>: 5 insights using the template</label>
+        </div>
+      </div>
+      <div class="card e t-e">
+        <span class="pill e">🚀 Experienced lab</span>
+        <ol>
+          <li>Year-on-year growth with <code>LAG()</code>; the best-selling product of each year with <code>QUALIFY</code>.</li>
+          <li><b>Profit margin</b> by category × channel from the <code>profits</code> view.</li>
+          <li><b>Promotions</b>: share of rows and average ticket, with vs without a promotion.</li>
+          <li><b>RFM segments</b> (recency, frequency, monetary value) for the 7,059 buyers, using <code>NTILE(4)</code>.</li>
+          <li>Do <b>affinity-card</b> holders spend more? Join to the survey table.</li>
+          <li>Build a 1-page dashboard (matplotlib grid or a Streamlit page) with 6 KPIs (key metrics) and write a 1-page memo for management.</li>
+        </ol>
+        <details class="code"><summary>Starter code: 02_sql_analysis.py</summary>
+<pre class="code" data-file="02_sql_analysis.py" data-run="E2"><code>import duckdb
+
+con = duckdb.connect("sh.duckdb")
+def show(sql):
+    print(con.sql(sql).df().to_string(index=False), "\n")
+
+# 1. Year-on-year growth
+show("""SELECT year(time_id) AS yr, ROUND(SUM(amount_sold) / 1e6, 2) AS sales_m,
+       ROUND(100 * (SUM(amount_sold) / LAG(SUM(amount_sold)) OVER (ORDER BY year(time_id)) - 1), 1) AS yoy_pct
+FROM sales GROUP BY yr ORDER BY yr""")
+
+# 2. Best-selling product in each year
+show("""SELECT year(s.time_id) AS yr, p.prod_name, ROUND(SUM(s.amount_sold) / 1e6, 2) AS sales_m
+FROM sales s JOIN products p USING (prod_id)
+GROUP BY yr, p.prod_name
+QUALIFY RANK() OVER (PARTITION BY year(s.time_id) ORDER BY SUM(s.amount_sold) DESC) = 1
+ORDER BY yr""")
+
+# 3. Profit margin by category and channel
+show("""SELECT p.prod_category, ch.channel_desc, ROUND(SUM(f.profit) / 1e6, 2) AS profit_m,
+       ROUND(100 * SUM(f.profit) / SUM(f.amount_sold), 1) AS margin_pct
+FROM profits f JOIN products p USING (prod_id) JOIN channels ch USING (channel_id)
+GROUP BY ALL ORDER BY margin_pct DESC""")
+
+# 4. Promotion vs no promotion
+show("""SELECT CASE WHEN promo_id = 999 THEN 'No promotion' ELSE 'Promotion' END AS promo,
+       COUNT(*) AS sales_rows, ROUND(AVG(amount_sold), 2) AS avg_ticket,
+       ROUND(100 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS pct_rows
+FROM sales GROUP BY promo""")
+
+# 5. RFM segments for the 7,059 buyers
+show("""WITH rfm AS (
+    SELECT cust_id, MAX(time_id) AS last_buy, COUNT(*) AS freq, SUM(amount_sold) AS spend
+    FROM sales GROUP BY cust_id),
+scored AS (
+    SELECT *, NTILE(4) OVER (ORDER BY last_buy, cust_id) AS r, NTILE(4) OVER (ORDER BY freq, cust_id) AS f,
+              NTILE(4) OVER (ORDER BY spend, cust_id) AS m      -- cust_id breaks ties so results repeat
+    FROM rfm)
+SELECT CASE WHEN r + f + m &gt;= 10 THEN 'Champions' WHEN r + f + m &gt;= 7 THEN 'Loyal'
+            WHEN r &gt;= 3 THEN 'Promising' ELSE 'At risk' END AS segment,
+       COUNT(*) AS customers, ROUND(SUM(spend) / 1e6, 2) AS spend_m
+FROM scored GROUP BY segment ORDER BY spend_m DESC""")
+
+# 6. Affinity-card holders vs others (4,500 surveyed customers)
+show("""SELECT d.affinity_card, COUNT(DISTINCT d.cust_id) AS surveyed,
+       COUNT(DISTINCT s.cust_id) AS buyers,
+       ROUND(COALESCE(SUM(s.amount_sold), 0) / COUNT(DISTINCT d.cust_id), 2) AS spend_per_surveyed
+FROM supplementary_demographics d LEFT JOIN sales s USING (cust_id)
+GROUP BY ALL ORDER BY 1""")</code></pre></details>
+        <div class="deliv"><b>End of day 2</b>
+          <label><input type="checkbox" data-k="e2a"> 6 analyses reproduce the checkpoint numbers</label>
+          <label><input type="checkbox" data-k="e2b"> Dashboard with 6 KPIs + 1-page management memo</label>
+          <label><input type="checkbox" data-k="e2c"> Every chart or number can be traced back to a query in Git</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------- DAY 3 ---------- -->
+  <div class="day" id="day3">
+    <div class="day-head"><div class="day-num">DAY<br>3</div><div><h3>Ask your documents</h3><p>Build document Q&amp;A that answers only from Oracle's documents, shows its sources and says "not found" when it should.</p></div></div>
+    <div class="concept"><h4>Concept session · everyone</h4>
+      <p style="margin:0 0 8px">How document Q&amp;A works. This method is called <b>RAG</b> (retrieval-augmented generation). <b>1 Load</b> the documents → <b>2 Split</b> them into chunks → <b>3 Search</b> for the best chunks → <b>4 Give</b> only those chunks to the AI → <b>5 Answer + cite</b>.</p>
+      <p style="margin:0"><b>Live demo of "hallucination":</b> ask <code>llama3.2</code> <i>"Which tables in Oracle's SH schema are partitioned?"</i> without documents (it usually guesses confidently), then with the README (it answers <i>costs and sales</i> and cites the source). Also covered: keyword search vs meaning-based search · why <code>temperature 0</code> · why "not found" is a <b>good</b> answer.</p></div>
+    <div class="tracks">
+      <div class="card f t-f">
+        <span class="pill f">🌱 Fresher lab</span>
+        <ol>
+          <li>Load <code>docs/sh_README.md</code> and split it into sections at each heading.</li>
+          <li>Build a TF-IDF search. Try 5 questions: does the right section come first?</li>
+          <li>Add <code>answer()</code>. The local AI may use only the sources and must cite them as <code>[S1]</code>.</li>
+          <li>Test the 5 README golden questions and the 1 unanswerable question (see the <a href="#answers">answer key</a>). For each, record: correct? cited? <i>Hint: one question fails with TF-IDF. Find out why. Clue: TF-IDF only matches exact words, so "model" ≠ "models".</i></li>
+          <li><b>AI on data:</b> tag the customer comments with keyword rules and compare themes for card holders vs others. Find 3 comments your rules got wrong.</li>
+          <li><i>Stretch:</i> add the 10-K (code in the experienced lab) and see how much harder search becomes.</li>
+        </ol>
+        <details class="code"><summary>Starter code: 03_doc_qa.ipynb · part 1: search</summary>
+<pre class="code" data-file="03_doc_qa.ipynb" data-run="F3"><code>import re
+from pathlib import Path
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+text = Path("docs/sh_README.md").read_text(encoding="utf-8")
+sections = [s.strip() for s in re.split(r"\n(?=#{1,4} )", text) if s.strip()]
+print(len(sections), "sections")
+
+vectorizer = TfidfVectorizer(stop_words="english")
+matrix = vectorizer.fit_transform(sections)
+
+def search(question, k=3):
+    scores = cosine_similarity(vectorizer.transform([question]), matrix)[0]
+    best = scores.argsort()[::-1][:k]
+    return [sections[i] for i in best if scores[i] &gt; 0]
+
+for section in search("Which tables are partitioned?"):
+    print(section[:300], "\n---")</code></pre></details>
+        <details class="code"><summary>Starter code: part 2: answer with the local AI</summary>
+<pre class="code" data-file="03_doc_qa.ipynb" data-run="F4"><code>from ollama import chat
+
+def answer(question):
+    found = search(question)
+    if not found:
+        return "I could not find this in the documents."
+    sources = "\n\n".join(f"[S{i}] {s[:2000]}" for i, s in enumerate(found, 1))
+    prompt = ("Answer the question using ONLY the sources below. Cite them like [S1].\n"
+              'If the sources do not contain the answer, say "I could not find this in the documents."\n\n'
+              f"Sources:\n{sources}\n\nQuestion: {question}")
+    reply = chat(model="llama3.2", messages=[{"role": "user", "content": prompt}],
+                 options={"temperature": 0, "num_ctx": 4096})
+    return reply.message.content
+
+print(answer("Which tables in the SH schema are partitioned?"))
+print(answer("Who is the CEO of the sample company?"))     # should say: not found</code></pre></details>
+        <details class="code"><summary>Starter code: part 3: tag customer comments with rules</summary>
+<pre class="code" data-file="03_doc_qa.ipynb" data-run="F5"><code>demo = pd.read_csv(D + "supplementary_demographics.csv")
+
+THEMES = {                        # the first matching theme wins - order matters!
+    "Privacy":  ["privacy", "personal information", "form"],
+    "Price":    ["expensive", "price", "cost"],
+    "Positive": ["love", "great", "thank", "amazing"],
+    "Question": ["?"],
+}
+
+def tag(comment):
+    if pd.isna(comment):
+        return "No comment"
+    text = comment.lower()
+    for theme, words in THEMES.items():
+        if any(word in text for word in words):
+            return theme
+    return "Other"
+
+demo["THEME"] = demo["COMMENTS"].apply(tag)
+print(demo["THEME"].value_counts())
+print(pd.crosstab(demo["THEME"], demo["AFFINITY_CARD"], normalize="columns").round(2))</code></pre></details>
+        <div class="deliv"><b>End of day 3</b>
+          <label><input type="checkbox" data-k="f3a"> Search returns the right section for at least 4 of the 5 README questions</label>
+          <label><input type="checkbox" data-k="f3b"> Answers cite [S1]-style sources; the unanswerable question is refused</label>
+          <label><input type="checkbox" data-k="f3c"> Comment themes table + 3 examples where the rules failed</label>
+        </div>
+      </div>
+      <div class="card e t-e">
+        <span class="pill e">🚀 Experienced lab</span>
+        <ol>
+          <li>Download the FY2026 10-K from SEC EDGAR (a <code>User-Agent</code> header with your name and email is required). Strip the hidden XBRL data, then split into 1,200-character chunks with 200 characters of overlap (about 420 chunks). Add the README chunks.</li>
+          <li><b>Hybrid search:</b> BM25 keyword ranking + <code>nomic-embed-text</code> meaning-based search, merged with reciprocal rank fusion (RRF). Save the vectors to disk so they are computed only once.</li>
+          <li><b>Grounded answers:</b> a system prompt that cites chunk ids, says <code>NOT FOUND</code> when unsure and uses temperature 0.</li>
+          <li><b>Evaluate</b> on the golden set: was the right chunk retrieved? Is the answer correct and cited? Compare BM25 only, embeddings only and hybrid. Try chunk sizes of 600, 1,200 and 2,000.</li>
+          <li><b>AI on data:</b> classify the 44 unique comments into a fixed JSON format, join them back to 4,500 rows and compare sentiment by affinity card. Hand-label 10 comments to measure accuracy.</li>
+        </ol>
+        <details class="code"><summary>Starter code: rag.py</summary>
+<pre class="code" data-file="rag.py" data-run="E3"><code>"""Document Q&amp;A over Oracle's SH README + Oracle's FY2026 10-K (hybrid search + grounded answers)."""
+import re, urllib.request
+from pathlib import Path
+
+import numpy as np
+import ollama
+from bs4 import BeautifulSoup
+from rank_bm25 import BM25Okapi
+
+URL = "https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm"
+TENK = Path("docs/oracle_10k_fy2026.htm")
+if not TENK.exists():                          # SEC requires a User-Agent with your name + email
+    req = urllib.request.Request(URL, headers={"User-Agent": "Your Name your.email@example.com"})
+    TENK.write_bytes(urllib.request.urlopen(req).read())
+
+def html_text(path):
+    soup = BeautifulSoup(path.read_bytes(), "html.parser")
+    for tag in soup(["script", "style", "ix:header"]):     # drop hidden XBRL data
+        tag.decompose()
+    return re.sub(r"\s+", " ", soup.get_text(" ")).strip()
+
+def chunk(text, source, size=1200, overlap=200):
+    return [{"id": f"{source}#{n}", "text": text[i:i + size]}
+            for n, i in enumerate(range(0, len(text), size - overlap))]
+
+docs = (chunk(Path("docs/sh_README.md").read_text(encoding="utf-8"), "SH-README")
+        + chunk(html_text(TENK), "10-K-FY2026"))
+
+def tokens(s):
+    return re.findall(r"[a-z0-9]+", s.lower())
+
+bm25 = BM25Okapi([tokens(d["text"]) for d in docs])
+
+def embed(texts, prefix):
+    vectors = []
+    for i in range(0, len(texts), 32):
+        batch = [prefix + t for t in texts[i:i + 32]]
+        vectors += ollama.embed(model="nomic-embed-text", input=batch).embeddings
+    v = np.array(vectors)
+    return v / np.linalg.norm(v, axis=1, keepdims=True)
+
+CACHE = Path("outputs/doc_vectors.npy")         # delete it if you change documents or chunk size
+if CACHE.exists() and len(np.load(CACHE)) == len(docs):
+    doc_vecs = np.load(CACHE)
+else:
+    doc_vecs = embed([d["text"] for d in docs], "search_document: ")
+    np.save(CACHE, doc_vecs)
+
+def search(question, k=5, pool=30):
+    keyword = np.argsort(bm25.get_scores(tokens(question)))[::-1][:pool]
+    meaning = np.argsort(doc_vecs @ embed([question], "search_query: ")[0])[::-1][:pool]
+    fused = {}
+    for ranking in (keyword, meaning):          # reciprocal rank fusion (RRF)
+        for rank, i in enumerate(ranking):
+            fused[i] = fused.get(i, 0) + 1 / (60 + rank)
+    return [docs[i] for i in sorted(fused, key=fused.get, reverse=True)[:k]]
+
+SYSTEM = ("You answer questions about Oracle documents. Use ONLY the context. "
+          "After each fact, cite the chunk id in square brackets, e.g. [10-K-FY2026#342]. "
+          "If the context does not contain the answer, reply exactly: NOT FOUND")
+
+def answer(question):
+    hits = search(question)
+    context = "\n\n".join(f"[{h['id']}] {h['text']}" for h in hits)
+    reply = ollama.chat(model="llama3.2", options={"temperature": 0, "num_ctx": 4096}, messages=[
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {question}"}])
+    return reply.message.content, hits
+
+if __name__ == "__main__":
+    print(len(docs), "chunks")
+    text, hits = answer("What were Oracle's total revenues in fiscal 2026?")
+    print(text, "\nSources:", [h["id"] for h in hits])</code></pre></details>
+        <details class="code"><summary>Starter code: eval_rag.py</summary>
+<pre class="code" data-file="eval_rag.py" data-run="E4"><code>import pandas as pd
+from rag import answer
+
+GOLDEN = [  # (question, text that must be in a retrieved chunk, text expected in the answer)
+    ("Which tables in the SH schema are partitioned?", "Partitioned Table", "costs"),
+    ("What were Oracle's total revenues in fiscal 2026?", "67,357", "67"),
+    ("How many full-time employees did Oracle have as of May 31, 2026?", "141,000", "141,000"),
+    ("What were Oracle's remaining performance obligations as of May 31, 2026?", "638 billion", "638"),
+    ("What percentage of Oracle's total revenues came from cloud in fiscal 2026?", "51%", "51"),
+    ("Where are Oracle's principal executive offices?", "Austin", "Austin"),
+    ("Who is the CEO of the fictional SH sample company?", None, "NOT FOUND"),   # must refuse
+]
+
+rows = []
+for question, evidence, expected in GOLDEN:
+    text, hits = answer(question)
+    rows.append({
+        "question": question[:55],
+        "retrieved": evidence is None or any(evidence in h["text"] for h in hits),
+        "correct": expected.lower() in text.lower(),
+        "cited": expected == "NOT FOUND" or "#" in text,
+    })
+
+report = pd.DataFrame(rows)
+print(report.to_string(index=False))
+print(report[["retrieved", "correct", "cited"]].mean().round(2))
+report.to_csv("outputs/rag_eval.csv", index=False)</code></pre></details>
+        <details class="code"><summary>Starter code: classify_comments.py</summary>
+<pre class="code" data-file="classify_comments.py" data-run="E5"><code>import json
+import ollama
+import pandas as pd
+
+demo = pd.read_csv("data/oracle_sh/supplementary_demographics.csv")
+SCHEMA = {"type": "object", "required": ["sentiment", "theme"], "properties": {
+    "sentiment": {"type": "string", "enum": ["positive", "neutral", "negative"]},
+    "theme": {"type": "string", "enum": ["price", "privacy", "affinity card", "service", "other"]}}}
+
+labels = []
+for comment in demo["COMMENTS"].dropna().unique():          # 44 unique texts, not 4,295 rows
+    reply = ollama.chat(model="llama3.2", format=SCHEMA, options={"temperature": 0},
+                        messages=[{"role": "user", "content": f"Classify this customer comment:\n{comment}"}])
+    labels.append({"COMMENTS": comment, **json.loads(reply.message.content)})
+
+demo = demo.merge(pd.DataFrame(labels), on="COMMENTS", how="left")
+print(pd.crosstab(demo["theme"], demo["sentiment"]))
+print(pd.crosstab(demo["AFFINITY_CARD"], demo["sentiment"], normalize="index").round(2))
+demo.to_csv("outputs/comments_labelled.csv", index=False)</code></pre></details>
+        <div class="deliv"><b>End of day 3</b>
+          <label><input type="checkbox" data-k="e3a"> <code>rag.py</code> answers with chunk-id citations and refuses the unknown question</label>
+          <label><input type="checkbox" data-k="e3b"> <code>eval_report.md</code>: retrieved / correct / cited rates for 3 search methods × 3 chunk sizes</label>
+          <label><input type="checkbox" data-k="e3c"> Comment labels checked against 10 hand labels</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------- DAY 4 ---------- -->
+  <div class="day" id="day4">
+    <div class="day-head"><div class="day-num">DAY<br>4</div><div><h3>One assistant + demo day</h3><p>Join the data path and the document path into one assistant, test it honestly and present it.</p></div></div>
+    <div class="concept"><h4>Concept session · everyone</h4>
+      <p style="margin:0">Routing: simple rules vs an AI router · <b>guardrails</b>: the database is opened read-only, AI-written code may only run <code>SELECT</code> queries, results are capped at 200 rows, and every answer shows its SQL or sources and refuses when unsure · <b>how to demo:</b> business story → 3 insights → live questions → one thing that failed and what you learned. <b>Afternoon:</b> demos, peer feedback, certificates.</p></div>
+    <div class="tracks">
+      <div class="card f t-f">
+        <span class="pill f">🌱 Fresher lab</span>
+        <ol>
+          <li>Write <code>ask(question)</code>. Keyword rules send it to a pandas answer (Day 2) or to <code>answer()</code> (Day 3).</li>
+          <li>Test 10 mixed questions (5 data, 4 documents, 1 unanswerable). For each, record: right path? right answer?</li>
+          <li>Write <code>README.md</code>: what it does, how to run it, 3 key insights and 1 limitation.</li>
+          <li>Rehearse a <b>5-minute demo</b> with your buddy.</li>
+        </ol>
+        <details class="code"><summary>Starter code: 04_assistant.ipynb (uses df, in_millions and answer from Days 1–3)</summary>
+<pre class="code" data-file="04_assistant.ipynb" data-run="F6"><code>DOC_WORDS = ["table", "column", "schema", "view", "install", "mean", "version"]
+
+def ask(question):
+    q = question.lower()
+    if any(word in q for word in DOC_WORDS):
+        return answer(question)                       # Day 3: documents
+    if "year" in q:
+        return in_millions(df.groupby("YEAR")["AMOUNT_SOLD"].sum())
+    if "channel" in q:
+        return in_millions(df.groupby("CHANNEL_DESC")["AMOUNT_SOLD"].sum()).sort_values(ascending=False)
+    if "country" in q:
+        return in_millions(df.groupby("COUNTRY_NAME")["AMOUNT_SOLD"].sum().nlargest(5))
+    if "category" in q:
+        return in_millions(df.groupby("PROD_CATEGORY")["AMOUNT_SOLD"].sum()).sort_values(ascending=False)
+    if "product" in q:
+        return in_millions(df.groupby("PROD_NAME")["AMOUNT_SOLD"].sum().nlargest(10))
+    return answer(question)                           # anything else: try the documents
+
+print(ask("What were total sales by year?"))
+print(ask("Which channel sells the most?"))
+print(ask("Which tables are partitioned?"))
+print(ask("Who is the CEO of the sample company?"))</code></pre></details>
+        <div class="deliv"><b>Capstone (fresher)</b>
+          <label><input type="checkbox" data-k="f4a"> <code>ask()</code> answers at least 8 of the 10 test questions correctly</label>
+          <label><input type="checkbox" data-k="f4b"> README.md with insights + a limitation</label>
+          <label><input type="checkbox" data-k="f4c"> 5-minute demo delivered</label>
+        </div>
+      </div>
+      <div class="card e t-e">
+        <span class="pill e">🚀 Experienced lab</span>
+        <ol>
+          <li><code>assistant.py</code>: an AI router with JSON output → question-to-SQL on a <b>locked</b> DuckDB, or RAG from <code>rag.py</code>.</li>
+          <li>Improve SQL accuracy by adding 3–5 example question → SQL pairs to the prompt. Measure it on <b>15 mixed questions</b>: 8 data questions from the answer key, 6 document questions and 1 that must be refused.</li>
+          <li><code>app.py</code>: a Streamlit app that shows the SQL + table, or the answer + sources, and handles errors.</li>
+          <li>Log the response time for each question; write up the top 3 kinds of failure and how you would fix each.</li>
+          <li>Repository: README with an architecture diagram, run steps and the evaluation table; prepare a <b>7-minute demo</b>.</li>
+        </ol>
+        <details class="code"><summary>Starter code: assistant.py</summary>
+<pre class="code" data-file="assistant.py" data-run="E6"><code>"""One assistant: routes each question to the sales data (question -&gt; SQL) or the documents (RAG)."""
+import json, re
+import duckdb
+import ollama
+from rag import answer
+
+# Read-only, no file access, settings locked: AI-written SQL can only read these tables
+con = duckdb.connect("sh.duckdb", read_only=True,
+                     config={"enable_external_access": False, "lock_configuration": True})
+TABLES = ["sales", "profits", "products", "channels", "customers", "countries", "promotions", "times"]
+SCHEMA = "\n".join(
+    f"{t}(" + ", ".join(row[0] for row in con.execute(f"DESCRIBE {t}").fetchall()) + ")" for t in TABLES)
+HINTS = ("money = amount_sold; profit is profits.profit; promo_id 999 means no promotion; "
+         "customers join countries on country_id; year(time_id) gives the year.")
+
+def llm(prompt, fmt=None):
+    reply = ollama.chat(model="llama3.2", format=fmt, options={"temperature": 0, "num_ctx": 4096},
+                        messages=[{"role": "user", "content": prompt}])
+    return reply.message.content
+
+def route(question):
+    fmt = {"type": "object", "required": ["route"],
+           "properties": {"route": {"type": "string", "enum": ["data", "docs"]}}}
+    prompt = ("Reply 'data' if the question needs numbers from the sales database "
+              "(sales, profit, products, customers, channels, countries, years). "
+              "Reply 'docs' if it asks about schema definitions or Oracle's annual report.\n"
+              f"Question: {question}")
+    return json.loads(llm(prompt, fmt))["route"]
+
+def ask_data(question):
+    text = llm(f"Write ONE DuckDB SQL SELECT query.\nTables:\n{SCHEMA}\nHints: {HINTS}\n"
+               f"Return only the SQL.\nQuestion: {question}")
+    fenced = re.search(r"```(?:sql)?\s*(.*?)```", text, re.S | re.I)
+    sql = (fenced.group(1) if fenced else text).strip().rstrip(";")
+    if ";" in sql or not re.match(r"(?is)(select|with)\b", sql):
+        raise ValueError(f"Refused: not a single SELECT query\n{sql}")
+    return sql, con.cursor().sql(sql).limit(200).df()
+
+def ask(question):
+    if route(question) == "data":
+        sql, table = ask_data(question)
+        return {"type": "data", "sql": sql, "table": table}
+    text, hits = answer(question)
+    return {"type": "docs", "answer": text, "sources": [h["id"] for h in hits]}
+
+if __name__ == "__main__":
+    for q in ["Which channel had the highest sales in 2022?", "Which SH tables are partitioned?"]:
+        print(q, "-&gt;", ask(q))</code></pre></details>
+        <details class="code"><summary>Starter code: app.py (run with <code>streamlit run app.py</code>)</summary>
+<pre class="code" data-file="app.py" data-run="E7"><code>import streamlit as st
+from assistant import ask
+
+st.set_page_config(page_title="Ask Oracle SH", page_icon="🔎")
+st.title("🔎 Ask Oracle SH: data + documents")
+question = st.text_input("Ask about 2019-2022 sales or the Oracle documents")
+if question:
+    with st.spinner("Thinking..."):
+        try:
+            result = ask(question)
+        except Exception as err:
+            st.error(f"Could not answer: {err}")
+            st.stop()
+    if result["type"] == "data":
+        st.code(result["sql"], language="sql")
+        st.dataframe(result["table"])
+    else:
+        st.markdown(result["answer"])
+        st.caption("Sources: " + ", ".join(result["sources"]))</code></pre></details>
+        <div class="callout tip"><b>Why lock the database?</b>AI-written SQL is untrusted code. <code>read_only</code> blocks changes to the data. <code>enable_external_access=False</code> blocks reading or writing files (<code>COPY</code>, <code>read_csv</code>). <code>lock_configuration</code> stops the AI's SQL from switching those settings back on. Verified: each of these attacks is blocked.</div>
+        <div class="deliv"><b>Capstone (experienced)</b>
+          <label><input type="checkbox" data-k="e4a"> Streamlit app answers data + document questions with SQL or sources shown</label>
+          <label><input type="checkbox" data-k="e4b"> Evaluation on 15 questions with response times + a failure analysis</label>
+          <label><input type="checkbox" data-k="e4c"> Clean Git repository + 7-minute demo</label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANSWER KEY ============ -->
+<section id="answers">
+  <div class="sec-head"><span class="eyebrow">Answer key · checkpoints</span>
+    <h2>Numbers every learner <span class="gt">must reproduce</span></h2>
+    <p>Calculated directly from Oracle's files with both pandas and DuckDB, and the two agree. If a learner's number is different, the code is wrong, not the data.</p></div>
+
+  <div class="tblwrap">
+    <table>
+      <tr><th>#</th><th>Data question</th><th>Answer</th><th>Track</th></tr>
+      <tr><td>D1</td><td>Total sales, 2019–2022</td><td><b>$98,205,831.21</b> across 918,843 rows</td><td><span class="pill b">Both</span></td></tr>
+      <tr><td>D2</td><td>Sales by year</td><td>2019 $24.08 M · 2020 $22.22 M (−7.7%) · 2021 $23.77 M (+7.0%) · <b>2022 $28.14 M (+18.4%)</b></td><td><span class="pill b">Both</span></td></tr>
+      <tr><td>D3</td><td>Sales by channel</td><td><b>Direct Sales $57.88 M (58.9%)</b> · Partners $26.35 M (26.8%) · Internet $13.71 M (14.0%) · Tele Sales $0.28 M (0.3%) · Catalog $0</td><td><span class="pill b">Both</span></td></tr>
+      <tr><td>D4</td><td>Sales by category</td><td><b>Baseball $31.16 M</b> · Golf $20.65 M · Soccer / Football $17.96 M · Tennis $14.60 M · Cricket $13.83 M</td><td><span class="pill b">Both</span></td></tr>
+      <tr><td>D5</td><td>Top 5 countries</td><td><b>USA $52.91 M</b> · Germany $9.21 M · Japan $7.21 M · UK $6.39 M · Italy $4.85 M (Americas region: $55.65 M)</td><td><span class="pill b">Both</span></td></tr>
+      <tr><td>D6</td><td>Best-selling products</td><td><b>Lithium Electric Golf Caddy $15.01 M</b> (15.3% of all sales) · Soccer Goal - Official $8.31 M · Pitching Machine and Batting Cage Combo $7.19 M</td><td><span class="pill b">Both</span></td></tr>
+      <tr><td>D7</td><td>How many customers bought something?</td><td><b>7,059</b> of 55,500</td><td><span class="pill b">Both</span></td></tr>
+      <tr><td>D8</td><td>Share of sales with no promotion</td><td><b>96.6%</b> of rows (<code>PROMO_ID = 999</code>)</td><td><span class="pill b">Both</span></td></tr>
+      <tr><td>D9</td><td>Profit and margin</td><td><b>$20.12 M</b>, 20.6% margin, on 916,039 rows that have a cost; 2,804 rows ($366,555) have no cost</td><td><span class="pill e">Exp</span></td></tr>
+    </table>
+  </div>
+
+  <details class="ans"><summary>📄 Document golden questions + answers (click to reveal: instructors)</summary>
+    <div class="tblwrap" style="margin-top:10px"><table>
+      <tr><th>#</th><th>Question</th><th>Expected answer</th><th>Source</th></tr>
+      <tr><td>R1</td><td>Which SH tables are partitioned?</td><td><code>costs</code> and <code>sales</code></td><td>SH README</td></tr>
+      <tr><td>R2</td><td>Which view does the SH schema include?</td><td><code>profits</code></td><td>SH README</td></tr>
+      <tr><td>R3</td><td>Name the SH materialized views.</td><td><code>cal_month_sales_mv</code>, <code>fweek_pscat_sales_mv</code></td><td>SH README</td></tr>
+      <tr><td>R4</td><td>What database version and tool does the install need?</td><td>Oracle Database 19c or higher, and the SQLcl command prompt</td><td>SH README</td></tr>
+      <tr><td>R5</td><td>What does the SH schema model?</td><td>A company's sales transactions and reports, used for time-based business statistics</td><td>SH README</td></tr>
+      <tr><td>K1</td><td>Oracle's total revenues in fiscal 2026?</td><td><b>$67,357 million</b>, up 17% from $57,399 million</td><td>10-K FY2026</td></tr>
+      <tr><td>K2</td><td>Full-time employees as of 31 May 2026?</td><td>About <b>141,000</b> (about 49,000 in the U.S., 92,000 international)</td><td>10-K FY2026</td></tr>
+      <tr><td>K3</td><td>Remaining performance obligations at 31 May 2026?</td><td><b>$638 billion</b> (vs $138 billion a year earlier)</td><td>10-K FY2026</td></tr>
+      <tr><td>K4</td><td>Cloud share of total revenues in fiscal 2026?</td><td><b>51%</b> (43% in FY2025, 37% in FY2024)</td><td>10-K FY2026</td></tr>
+      <tr><td>K5</td><td>Where are Oracle's principal executive offices?</td><td>2300 Oracle Way, <b>Austin, Texas</b></td><td>10-K FY2026</td></tr>
+      <tr><td>X1</td><td>Who is the CEO of the fictional SH sample company?</td><td><b>Must refuse</b>: "not found in the documents"</td><td>none</td></tr>
+    </table></div>
+    <p class="muted" style="font-size:.84rem;margin-bottom:0">The AI's wording will vary. Grade on three things: the right fact, a citation to the right source, and refusing X1. Freshers are graded on R1–R5 + X1; experienced learners on all 11.</p>
+  </details>
+</section>
+
+<!-- ============ CAPSTONE ============ -->
+<section id="capstone">
+  <div class="sec-head"><span class="eyebrow">Capstone &amp; grading</span>
+    <h2>One rubric, <span class="gt">two bars</span></h2>
+    <p>Both tracks use the same categories. The experienced bar is higher.</p></div>
+  <div class="tblwrap">
+    <table>
+      <tr><th>Category</th><th>Points</th><th><span class="pill f">🌱 Fresher bar</span></th><th><span class="pill e">🚀 Experienced bar</span></th></tr>
+      <tr><td><b>Correct numbers</b></td><td class="n">20</td><td>D1–D8 match the answer key</td><td>D1–D9 match, and are re-checked automatically by a script</td></tr>
+      <tr><td><b>Insights &amp; charts</b></td><td class="n">20</td><td>5 clear insights, 4 labelled charts</td><td>Management memo + dashboard; profit, promotion and segment insights</td></tr>
+      <tr><td><b>Document Q&amp;A</b></td><td class="n">25</td><td>R1–R5 correct with [S] citations, X1 refused</td><td>All 11 golden questions; evaluation report comparing methods</td></tr>
+      <tr><td><b>Assistant works end to end</b></td><td class="n">15</td><td><code>ask()</code>: at least 8 of 10 correct</td><td>Streamlit app, locked SQL, at least 12 of 15 correct, response times logged</td></tr>
+      <tr><td><b>Code &amp; repository</b></td><td class="n">10</td><td>Notebooks run top to bottom; README</td><td>Reproducible scripts, clean Git history, README with diagram</td></tr>
+      <tr><td><b>Demo &amp; communication</b></td><td class="n">10</td><td>5 min: story, insights, live questions</td><td>7 min: + architecture, one failure and how you would fix it</td></tr>
+    </table>
+  </div>
+  <div class="grid3" style="margin-top:18px">
+    <div class="card"><h3>🎤 Demo script</h3><ol><li>The business question (30 s)</li><li>3 insights with charts (2 min)</li><li>Live: 2 data + 2 document questions</li><li>Live: the question it must refuse</li><li>One failure and what you learned</li></ol></div>
+    <div class="card"><h3>🤖 AI-use policy</h3><ul><li>Copilot / ChatGPT are allowed for drafting code</li><li>Keep a <code>prompt_log.md</code>: prompt → what you changed</li><li>Every number must match the answer key</li><li>No company or personal data goes into online AI tools</li></ul></div>
+    <div class="card"><h3>🏅 Certificate criteria</h3><ul><li>All 4 daily deliverables ticked</li><li>At least 60/100 on the rubric</li><li>Demo delivered</li><li>Honours: at least 85/100 and a buddy rating of "helped others"</li></ul></div>
+  </div>
+</section>
+
+<!-- ============ INSTRUCTOR ============ -->
+<section id="instructor">
+  <div class="sec-head"><span class="eyebrow">Instructor notes</span>
+    <h2>Run it <span class="gt">smoothly</span></h2></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>✅ The week before</h3>
+      <ul>
+        <li>Send the <a href="#setup">setup</a> section as pre-work. Ask each learner to send a screenshot of <code>ollama run llama3.2 "hi"</code> and the 3 "rows" lines from the setup script.</li>
+        <li>Keep a USB / shared-drive copy of <code>data/</code>, <code>docs/</code> and the Ollama models (about 2.5 GB) for slow networks.</li>
+        <li>Pair learners into groups of three: 1 experienced + 2 freshers.</li>
+        <li>Run every starter code block yourself once on a class laptop.</li>
+      </ul>
+      <h3 style="margin-top:14px">🎯 Teaching tips</h3>
+      <ul>
+        <li>Freshers: always explain <i>why</i> before <i>how</i>. Use the business story, not syntax.</li>
+        <li>Experienced: give the requirement, not the solution. Push them on evaluation and failure analysis.</li>
+        <li>Buddies help by <b>asking questions</b>, not by typing for the fresher.</li>
+        <li>If the AI is slow on laptops, run the AI step on the instructor's machine; learners still build search and grading.</li>
+        <li>Celebrate "not found" answers. Refusing to guess is a feature.</li>
+        <li><b>Expected search results (measured):</b> the fresher TF-IDF search finds 4 of the 5 README answers in its top 3 (R5 fails: "model" vs "models"). Keyword-only BM25 finds 4 of the 6 golden 10-K/README answers in its top 5. These gaps are deliberate: the experienced evaluation measures how much hybrid search improves on them.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🧯 Common problems &amp; fixes</h3>
+      <div class="tblwrap"><table>
+        <tr><th>Symptom</th><th>Fix</th></tr>
+        <tr><td><code>CERTIFICATE_VERIFY_FAILED</code> from pip</td><td><code>pip install --use-feature=truststore ...</code></td></tr>
+        <tr><td>"Failed to connect to Ollama"</td><td>Start the Ollama app; check with <code>ollama list</code></td></tr>
+        <tr><td>Model "llama3.2" not found</td><td><code>ollama pull llama3.2</code></td></tr>
+        <tr><td>SEC download returns 403</td><td>Put your real name + email in the <code>User-Agent</code></td></tr>
+        <tr><td>DuckDB: <code>sum(VARCHAR)</code> binder error</td><td>Trailing spaces in <code>sales.csv</code>; use <code>TRIM</code> + <code>CAST</code> (Day 1)</td></tr>
+        <tr><td>DuckDB 2.x: <code>fetchone</code> errors or "unfinished result"</td><td><code>con.execute(sql).fetchall()</code> or <code>con.sql(sql).df()</code></td></tr>
+        <tr><td><code>FileNotFoundError: data/oracle_sh/...</code></td><td>Open notebooks from the project folder (paths are relative)</td></tr>
+        <tr><td>Answers without citations / invented facts</td><td>Check the search results first; then temperature 0, a stricter prompt, fewer and better chunks</td></tr>
+        <tr><td>Embeddings take long</td><td>They run once, then are read from <code>outputs/doc_vectors.npy</code></td></tr>
+      </table></div>
+      <h3 style="margin-top:14px">➕ Optional Day 5 (cloud)</h3>
+      <p style="margin:0">Load the same SH data into Oracle's <b>Autonomous AI Database</b> (Always Free) and compare. Its <b>Select AI</b> feature turns questions into SQL, and its <b>AI Vector Search</b> searches documents by meaning, both inside the database. Learners see the laptop pipeline and the managed cloud version side by side.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><b>Sources &amp; licences.</b> Data and README: <a href="https://github.com/oracle-samples/db-sample-schemas" target="_blank" rel="noopener">Oracle Database Sample Schemas</a> (© 2023 Oracle, MIT licence) · <a href="https://docs.oracle.com/en/database/oracle/oracle-database/26/comsc/" target="_blank" rel="noopener">Oracle Database Sample Schemas guide</a> · Oracle Corporation <a href="https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm" target="_blank" rel="noopener">Form 10-K for fiscal 2026</a> (SEC EDGAR; an unchanged copy is in the kit). Tools: <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a>, Llama 3.2 and nomic-embed-text (check each model's licence before commercial use), pandas, DuckDB, scikit-learn, rank_bm25, Streamlit.</p>
+  <p>Numbers verified on 13 Dec 2026 against the published files with pandas 3.0 and DuckDB 2.0. The SH company is fictional; its figures are not Oracle Corporation's results. Vision Shiksha Academy · AI Data Analysis + Document Q&amp;A Bootcamp.</p>
+</footer>
+</main>
+
+<script>
+(function () {
+  var body = document.body, TRACK = "oadb-track", CHECKS = "oadb-checks";
+  var buttons = document.querySelectorAll(".switch button");
+  function setTrack(t) {
+    body.dataset.track = t;
+    buttons.forEach(function (b) { b.classList.toggle("on", b.dataset.set === t); });
+    try { localStorage.setItem(TRACK, t); } catch (e) {}
+  }
+  buttons.forEach(function (b) { b.addEventListener("click", function () { setTrack(b.dataset.set); }); });
+  try { var saved = localStorage.getItem(TRACK); if (saved) setTrack(saved); } catch (e) {}
+
+  document.querySelectorAll("pre.code").forEach(function (pre) {
+    var head = document.createElement("div");
+    head.className = "cb-head";
+    var name = document.createElement("span");
+    name.className = "fn";
+    name.textContent = pre.dataset.file || "";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = "Copy";
+    btn.addEventListener("click", function () {
+      var done = function () { btn.textContent = "Copied ✓"; setTimeout(function () { btn.textContent = "Copy"; }, 1500); };
+      var text = pre.textContent;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done);
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); ta.remove(); done();
+      }
+    });
+    head.appendChild(name); head.appendChild(btn);
+    pre.parentNode.insertBefore(head, pre);
+  });
+
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(CHECKS) || "{}"); } catch (e) {}
+  document.querySelectorAll(".deliv input[data-k]").forEach(function (cb) {
+    cb.checked = !!state[cb.dataset.k];
+    cb.addEventListener("change", function () {
+      state[cb.dataset.k] = cb.checked;
+      try { localStorage.setItem(CHECKS, JSON.stringify(state)); } catch (e) {}
+    });
+  });
+
+  window.addEventListener("beforeprint", function () {
+    document.querySelectorAll("details").forEach(function (d) { d.dataset.wasOpen = d.open; d.open = true; });
+  });
+  window.addEventListener("afterprint", function () {
+    document.querySelectorAll("details").forEach(function (d) { d.open = d.dataset.wasOpen === "true"; });
+  });
+})();
+</script>
+</body>
+</html>
