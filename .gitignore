@@ -1,6 +1,8 @@
 # Everything the code generates (database, vectors, charts, reports)
 outputs/*
 !outputs/.gitkeep
+# my fresher work (notebook copies, cleaning log, charts) is kept in Git
+!outputs/fresher/
 
 # Python
 __pycache__/
