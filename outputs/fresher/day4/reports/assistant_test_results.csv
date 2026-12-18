@@ -1,0 +1,11 @@
+question,expected_path,path_ok,answer_ok,seconds
+What were total sales by year?,data,True,True,0.0
+Which channel had the highest total sales?,data,True,True,0.1
+Which country had the highest total sales?,data,True,True,0.0
+How many distinct customers bought something?,data,True,True,0.0
+What percentage of sales rows had no promotion?,data,True,True,0.0
+Which tables are partitioned?,docs,True,True,0.4
+Which view does the SH schema include?,docs,True,True,0.7
+Name the SH materialized views.,docs,True,True,0.6
+What database version and tool does the SH install need?,docs,True,True,0.7
+Who is the CEO of the fictional SH sample company?,docs,True,True,0.2

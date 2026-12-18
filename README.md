@@ -1,127 +1,64 @@
-# AI Data Analysis + Document Q&A Bootcamp: Oracle Sample Data Kit
+# Ask Oracle SH: sales analysis + document Q&A assistant
 
-> **4-day bootcamp kit** · Python on your laptop · pandas · DuckDB · local AI with Ollama · Streamlit
->
-> Two tracks in one classroom: 🌱 **Fresher** (notebooks) and 🚀 **Experienced** (scripts + app).
-> Everything runs offline after setup. No cloud account is needed.
+A 4-day bootcamp project (🌱 Fresher track). I analysed four years of sales from Oracle's **Sales History (SH)** sample data,
+then built an assistant that answers questions from the **data** *and* from **Oracle's documentation**, always showing its
+evidence and saying "not found" instead of guessing.
 
-Learners analyse four years of sales from Oracle's official **Sales History (SH)** sample database, then build an
-assistant that answers questions from the **data** *and* from **Oracle documents**, always showing its evidence.
+![How the assistant works](outputs/fresher/day4/charts/router_flow.png)
 
-The full day-by-day plan (schedule, concepts, rubric) is in [`Oracle_AI_Data_Docs_Bootcamp.html`](Oracle_AI_Data_Docs_Bootcamp.html).
-Download it and open it in any browser: it works offline, has a Fresher / Experienced switch and prints as a PDF.
+## What it does
+`ask(question)` reads the question, looks for clue words and sends it to the right place:
 
----
+| Question type | Example | Goes to | Answer |
+|---|---|---|---|
+| Numbers | "Which country had the highest total sales?" | pandas on 918,843 sales | a table in $ M |
+| Meaning / definitions | "Which tables are partitioned?" | search the SH README + local AI (llama3.2) | text with a `[S1]` citation |
+| Not in the documents | "Who is the CEO of the sample company?" | search + local AI | "I could not find this in the documents." |
 
-## Where are the data and the documents?
+**Test result: 10 of 10** mixed questions took the right path and got the right answer
+([assistant_test_results.csv](outputs/fresher/day4/reports/assistant_test_results.csv)).
 
-| What | Where | Details |
+## 3 key insights (2019-2022, $98.2 M in total sales)
+1. **Record year after a dip.** Sales fell 7.7% in 2020, then grew to a record **$28.14 M in 2022 (+18.4%)**, 16.9% above 2019.
+   Soccer (+46.3%) and Golf (+31.1%) drove the 2022 growth.
+2. **One country is more than half the business.** The USA brings in **$52.91 M (53.9%)**, almost 6× Germany ($9.21 M), the next country.
+   The company is very exposed to one market.
+3. **A few products earn most of the money.** The top 10 of 72 products bring in **67%** of sales; one product,
+   the Lithium Electric Golf Caddy, earns **$15.01 M (15.3%)** on its own.
+
+More insights: [insights.md](outputs/fresher/day2/reports/insights.md).
+
+## Limitation
+The router uses **keyword rules**, so it only understands the words it was taught. *"How much did we sell in Germany?"*
+contains no clue word, so it goes to the documents and returns "not found", although the answer is in the data.
+The document search (TF-IDF) also matches exact words only: "model" does not find "models".
+Next step: let an AI choose the path and write the query, and use meaning-based search (embeddings).
+
+## How to run it
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-fresher.txt
+# install Ollama from https://ollama.com/download, then:
+ollama pull llama3.2
+.venv/bin/python check_setup.py        # should end with "Ready for Day 1!"
+```
+Open the notebooks in VS Code (kernel: `.venv`) and run them in order. In `04_assistant.ipynb`, run all cells, then try:
+```python
+print(ask("Which channel had the highest total sales?"))
+print(ask("Which view does the SH schema include?"))
+```
+
+## Project map
+| Day | Notebook | Outputs |
 |---|---|---|
-| **Sales data** (9 tables) | [`data/oracle_sh/`](data/oracle_sh) | Oracle Database Sample Schemas, Sales History (SH), MIT licence. 918,843 sales from 2019 to 2022, 55,500 customers, 72 sports products, 35 countries. A fictional company. |
-| **Document 1** | [`docs/sh_README.md`](docs/sh_README.md) | Oracle's own description of the SH schema: tables, columns and relationships (MIT licence). |
-| **Document 2** | [`docs/oracle_10k_fy2026.htm`](docs/oracle_10k_fy2026.htm) | Oracle Corporation's Form 10-K annual report for fiscal 2026 (public SEC filing, 22 Jun 2026). |
-| **Text data** | `COMMENTS` column in `supplementary_demographics.csv` | 4,295 customer comments (44 unique texts). |
-| **Test questions** | [`eval/`](eval) | Golden document questions, 15 assistant test questions and 12 hand-labelled comments. |
+| 1 · Meet the data | [fresher/01_load.ipynb](fresher/01_load.ipynb) | [cleaning log](outputs/fresher/day1/reports/cleaning_log.md): 6 data quirks + decisions |
+| 2 · Analyse | [fresher/02_analysis.ipynb](fresher/02_analysis.ipynb) | [insights](outputs/fresher/day2/reports/insights.md), [charts](outputs/fresher/day2/charts) |
+| 3 · Ask your documents | [fresher/03_doc_qa.ipynb](fresher/03_doc_qa.ipynb) | [Q&A report](outputs/fresher/day3/reports/doc_qa_report.md): 5 of 6 golden questions |
+| 4 · One assistant | [fresher/04_assistant.ipynb](fresher/04_assistant.ipynb) | [test results](outputs/fresher/day4/reports/assistant_test_results.csv), [demo script](outputs/fresher/day4/reports/demo_script.md) |
 
-All files are included. If any go missing, `python get_oracle_sh_data.py --10k` downloads them again from Oracle's GitHub
-and SEC EDGAR.
+The original bootcamp kit README is in [KIT_README.md](KIT_README.md); the full course plan is
+[Oracle_AI_Data_Docs_Bootcamp.html](Oracle_AI_Data_Docs_Bootcamp.html).
 
-## What's inside
-
-```
-Oracle_AI_Bootcamp_Kit/
-├── README.md                      ← you are here
-├── Oracle_AI_Data_Docs_Bootcamp.html  ← the 4-day bootcamp plan (open in a browser)
-├── NOTICE.md                      ← licences and sources
-├── get_oracle_sh_data.py          ← re-download the data/documents (already included)
-├── check_setup.py                 ← Day 0: checks Python packages, data, documents and Ollama
-├── requirements-fresher.txt / requirements-experienced.txt
-├── data/oracle_sh/                ← 9 CSV files · READ-ONLY
-├── docs/                          ← the two Oracle documents
-├── eval/                          ← golden questions + hand labels used for grading
-├── course/                        ← brief, data dictionary, report templates, rubric
-├── fresher/                       ← 🌱 STARTER notebooks 01-04 (with TODO cells)
-├── experienced/                   ← 🚀 STARTER scripts (with TODO lists)
-├── solutions/                     ← 🔑 instructor solutions
-│   ├── SOLUTION_GUIDE.md          ← the solution idea, day by day, for both tracks
-│   ├── ANSWER_KEY.md              ← every number and expected answer
-│   ├── fresher/                   ← completed notebooks 01-04
-│   ├── experienced/               ← complete pipeline + Streamlit app + evaluations
-│   └── reports/                   ← finished data-quality, insights and RAG evaluation reports + dashboard
-└── outputs/                       ← everything the code writes (ignored by Git)
-```
-
-> **Teaching tip:** give learners the kit **without** the `solutions/` folder, and share it after Day 4.
-
-## Quick start
-
-```bash
-# 1. Install (Python 3.11+)
-pip install -r requirements-fresher.txt          # 🌱 fresher
-pip install -r requirements-experienced.txt      # 🚀 experienced
-# office network with SSL inspection?  pip install --use-feature=truststore -r requirements-....txt
-
-# 2. Local AI model (free, offline): install Ollama from https://ollama.com/download, then
-ollama pull llama3.2            # 2.0 GB chat model
-ollama pull nomic-embed-text    # 274 MB embedding model (experienced)
-
-# 3. Check everything
-python check_setup.py
-```
-
-**🌱 Fresher:** open `fresher/01_load.ipynb` in VS Code or Jupyter and work through notebooks 01 → 04.
-
-**🚀 Experienced:** run the scripts from the kit folder, in order:
-
-```bash
-python experienced/01_load_and_checks.py     # builds outputs/sh.duckdb
-python experienced/02_sql_analysis.py
-python experienced/rag.py
-python experienced/eval_rag.py
-python experienced/classify_comments.py
-python experienced/assistant.py
-streamlit run experienced/app.py
-```
-
-The notebooks and scripts find the `data/` folder on their own, so they work from any subfolder.
-
-## The 4 days
-
-| Day | Theme | 🌱 Fresher | 🚀 Experienced | Checkpoint |
-|---|---|---|---|---|
-| 1 | Meet the data | pandas: load, inspect, merge, missing values | DuckDB: load, fix types, 31 automated checks, views | 918,843 rows · $98,205,831.21 |
-| 2 | Analyse & tell the story | groupby, pivot, 4 charts, 5 insights | Window functions, margin, promotions, RFM customer segments, dashboard | 2022 = $28.14 M (+18.4%) |
-| 3 | Ask your documents | TF-IDF search + local AI answers with [S1] citations | BM25 + embeddings hybrid search on the 10-K, evaluation, AI labels for comments | Golden questions answered with sources |
-| 4 | One assistant + demo | `ask()` with keyword routing | AI router + locked-down question-to-SQL + RAG in Streamlit | Live demo |
-
-## Control totals
-
-| Check | Expected |
-|---|---|
-| Sales rows | **918,843** |
-| Total `AMOUNT_SOLD` 2019-2022 | **$98,205,831.21** |
-| Customers / customers who bought something | 55,500 / **7,059** |
-| Sales rows without a cost row | **2,804** ($366,554.96) |
-| Profit on the 916,039 rows with a cost | **$20.12 M** (20.6% margin) |
-
-More numbers and expected answers: [`solutions/ANSWER_KEY.md`](solutions/ANSWER_KEY.md).
-
-## No Ollama? Everything still runs
-
-* Notebooks and `rag.py` switch to **search-only mode**: they show the best passages instead of a written answer.
-* `classify_comments.py` falls back to keyword rules.
-* Only question-to-SQL and `eval_assistant.py` really need the model. They print a clear message telling you to start Ollama.
-
-## Publishing to GitHub
-
-This folder is a ready Git repository. `sales.csv` is 74 MB: GitHub accepts it, with a warning for files over 50 MB.
-
-```bash
-git commit -m "Initial bootcamp kit"
-gh repo create oracle-ai-bootcamp-kit --private --source . --push
-```
-
-## Licences
-
-Oracle sample schema data and README: © 2023 Oracle, MIT licence. The Form 10-K is a public SEC filing.
-The SH company is fictional: its figures are **not** Oracle Corporation's results. Details in [`NOTICE.md`](NOTICE.md).
+## Data and licences
+Oracle Database Sample Schemas, Sales History (SH): © 2023 Oracle, MIT licence. The SH company is **fictional**:
+its figures are not Oracle Corporation's results. Tools: pandas, scikit-learn, matplotlib, Ollama + Llama 3.2.
