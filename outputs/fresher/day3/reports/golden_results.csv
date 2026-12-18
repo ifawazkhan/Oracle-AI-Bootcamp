@@ -1,0 +1,7 @@
+id,question,found,cited,correct,answer
+R1,Which SH tables are partitioned?,True,True,True,"According to [S1], the partitioned tables are: * `costs` * `sales` Additionally, the partitioned indexes are: "
+R2,Which view does the SH schema include?,True,True,True,[S2] ## Schema Description The Sales History `(SH)` schema includes the following view: `profits`.
+R3,Name the SH materialized views.,True,True,True,"According to [S3], the SH materialized views are: 1. `cal_month_sales_mv` 2. `fweek_pscat_sales_mv`"
+R4,What database version and tool does the SH install need?,True,True,True,"According to [S2], the SH install requires Oracle Database 19c and higher, and it requires [SQLcl](https://ora"
+R5,What does the SH schema model?,False,False,False,I could not find this in the documents.
+X1,Who is the CEO of the fictional SH sample company?,,False,True,I could not find this in the documents.
