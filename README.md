@@ -56,6 +56,14 @@ print(ask("Which view does the SH schema include?"))
 | 3 · Ask your documents | [fresher/03_doc_qa.ipynb](fresher/03_doc_qa.ipynb) | [Q&A report](outputs/fresher/day3/reports/doc_qa_report.md): 5 of 6 golden questions |
 | 4 · One assistant | [fresher/04_assistant.ipynb](fresher/04_assistant.ipynb) | [test results](outputs/fresher/day4/reports/assistant_test_results.csv), [demo script](outputs/fresher/day4/reports/demo_script.md) |
 
+### 🚀 Experienced track (MySQL + InsightDock)
+| Day | Work | Outputs |
+|---|---|---|
+| 1 · Load & check in MySQL | [notebook](outputs/experienced/day1/notebook/01_mysql_load_and_checks.ipynb) · one-command rebuild [build_and_check.py](experienced/mysql/build_and_check.py) | [data-quality report](outputs/experienced/day1/reports/data_quality_report.md): 10 quirks, 32/32 checks OK |
+
+MySQL setup: copy `.env.example` to `.env`, add your MySQL password, then run
+`.venv/bin/python experienced/mysql/build_and_check.py`.
+
 The original bootcamp kit README is in [KIT_README.md](KIT_README.md); the full course plan is
 [Oracle_AI_Data_Docs_Bootcamp.html](Oracle_AI_Data_Docs_Bootcamp.html).
 

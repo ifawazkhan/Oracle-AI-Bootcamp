@@ -1,0 +1,47 @@
+sales                          918,843 rows  (35.1s)
+costs                           82,112 rows  (2.8s)
+customers                       55,500 rows  (6.0s)
+products                            72 rows  (0.0s)
+channels                             5 rows  (0.0s)
+countries                           35 rows  (0.0s)
+promotions                         503 rows  (0.1s)
+times                            1,826 rows  (0.4s)
+supplementary_demographics       4,500 rows  (0.4s)
+
+Ready: database `oracle_sh` on 127.0.0.1. Open it in MySQL Workbench.
+
+OK   rows: sales: 918843
+OK   rows: costs: 82112
+OK   rows: customers: 55500
+OK   rows: sales_enriched (no sale lost in joins): 918843
+OK   total amount_sold: 98205831.21
+OK   duplicate cust_id in customers: 0
+OK   duplicate prod_id in products: 0
+OK   duplicate channel_id in channels: 0
+OK   duplicate country_id in countries: 0
+OK   duplicate promo_id in promotions: 0
+OK   duplicate time_id in times: 0
+OK   duplicate cust_id in supplementary_demographics: 0
+OK   sales with unknown cust_id: 0
+OK   sales with unknown prod_id: 0
+OK   sales with unknown channel_id: 0
+OK   sales with unknown promo_id: 0
+OK   sales with unknown time_id: 0
+OK   DQ-01 amount_sold type as loaded (text): varchar(64)
+OK   DQ-01 amount_sold type after the fix: decimal(10,2)
+OK   DQ-02 rows where quantity_sold != 1: 0
+OK   DQ-03 % of sales with no promotion (999): 96.6
+OK   DQ-03 promotions with placeholder year 9999: 1
+OK   DQ-04 sales rows with no cost row: 2804
+OK   DQ-04 sales amount with no cost row: 366554.96
+OK   DQ-05 customers missing marital status: 17506
+OK   DQ-05 customers missing income level: 41
+OK   DQ-06 empty values in cust_src_id + cust_eff_to: 111000
+OK   DQ-07 customers who bought something: 7059
+OK   DQ-08 sales rows in the Catalog channel: 0
+OK   DQ-08 Middle East sales amount: 903.83
+OK   DQ-09 household_size values (text ranges): 1,2,3,4-5,6-8,9+
+OK   DQ-10 comments / unique comments: 4295 / 44
+
+profits view: 916,039 rows · profit $20.12 M · margin 20.6%
+32/32 checks passed -> MySQL database `oracle_sh`

@@ -3,6 +3,7 @@ outputs/*
 !outputs/.gitkeep
 # my fresher work (notebook copies, cleaning log, charts) is kept in Git
 !outputs/fresher/
+!outputs/experienced/
 
 # Python
 __pycache__/
