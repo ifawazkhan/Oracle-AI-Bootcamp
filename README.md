@@ -61,6 +61,7 @@ print(ask("Which view does the SH schema include?"))
 |---|---|---|
 | 1 · Load & check in MySQL | [notebook](outputs/experienced/day1/notebook/01_mysql_load_and_checks.ipynb) · one-command rebuild [build_and_check.py](experienced/mysql/build_and_check.py) | [data-quality report](outputs/experienced/day1/reports/data_quality_report.md): 10 quirks, 32/32 checks OK |
 | 2 · Analyse with SQL | [notebook](outputs/experienced/day2/notebook/02_mysql_analysis.ipynb): 11 SQL analyses (LAG, running total, RANK, NTILE/RFM) | [management memo](outputs/experienced/day2/reports/management_memo.md), [dashboard](outputs/experienced/day2/charts/dashboard.png), [results CSVs](outputs/experienced/day2/reports/results) |
+| 3 · Ask your documents | [notebook](outputs/experienced/day3/notebook/03_hybrid_rag.ipynb): BM25 + embeddings hybrid search (RRF) on the SH README + Oracle 10-K, grounded answers with chunk citations, AI comment labels | [evaluation report](outputs/experienced/day3/reports/eval_report.md): 3 methods × 3 chunk sizes, 9/11 golden answers correct |
 
 MySQL setup: copy `.env.example` to `.env`, add your MySQL password, then run
 `.venv/bin/python experienced/mysql/build_and_check.py`.
