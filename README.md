@@ -60,6 +60,7 @@ print(ask("Which view does the SH schema include?"))
 | Day | Work | Outputs |
 |---|---|---|
 | 1 · Load & check in MySQL | [notebook](outputs/experienced/day1/notebook/01_mysql_load_and_checks.ipynb) · one-command rebuild [build_and_check.py](experienced/mysql/build_and_check.py) | [data-quality report](outputs/experienced/day1/reports/data_quality_report.md): 10 quirks, 32/32 checks OK |
+| 2 · Analyse with SQL | [notebook](outputs/experienced/day2/notebook/02_mysql_analysis.ipynb): 11 SQL analyses (LAG, running total, RANK, NTILE/RFM) | [management memo](outputs/experienced/day2/reports/management_memo.md), [dashboard](outputs/experienced/day2/charts/dashboard.png), [results CSVs](outputs/experienced/day2/reports/results) |
 
 MySQL setup: copy `.env.example` to `.env`, add your MySQL password, then run
 `.venv/bin/python experienced/mysql/build_and_check.py`.

@@ -1,0 +1,16 @@
+prod_category,channel_desc,profit_m,margin_pct
+Soccer / Football,Direct Sales,2.85,26.9
+Soccer / Football,Partners,1.08,23.3
+Soccer / Football,Internet,0.61,22.4
+Golf,Direct Sales,2.69,21.9
+Baseball,Direct Sales,4.01,21.7
+Golf,Partners,1.22,20.9
+Baseball,Partners,1.55,19.5
+Baseball,Internet,0.87,19.4
+Cricket,Internet,0.32,19.4
+Golf,Internet,0.49,19.0
+Cricket,Direct Sales,1.57,18.8
+Cricket,Partners,0.71,18.5
+Tennis,Partners,0.65,15.7
+Tennis,Internet,0.35,15.6
+Tennis,Direct Sales,1.17,14.2
