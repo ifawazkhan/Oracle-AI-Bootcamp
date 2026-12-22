@@ -1,6 +1,6 @@
 # 7-minute demo: InsightDock for Oracle sales data + documents
 
-Slides: `InsightDock_Oracle_SH_demo.pptx` (same folder; speaker notes on every slide).
+Slides: `InsightDock for Oracle SH pptx.pptx` (same folder; editable, speaker notes on every slide).
 
 **Before you start (5 minutes before):**
 1. Open the public link: https://insightdock.happyground-50c4d622.westus3.azurecontainerapps.io
